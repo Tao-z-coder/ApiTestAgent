@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-10",
+  "deployment": "http://152.136.19.189:30002/",
+  "preview": {
+    "moduleStates": 36,
+    "modules": 9,
+    "widths": [1440, 1024, 768, 375],
+    "reportRows": 2,
+    "defectRows": 1,
+    "aiRows": 1,
+    "legacyRedirects": 2,
+    "projectSwitch": true,
+    "pageErrors": 0
+  },
+  "public": {
+    "moduleStates": 36,
+    "modules": 9,
+    "widths": [1440, 1024, 768, 375],
+    "reportRows": 2,
+    "defectRows": 1,
+    "aiRows": 1,
+    "legacyRedirects": 2,
+    "projectSwitch": true,
+    "pageErrors": 0
+  },
+  "workflowRegression": {
+    "preview": "passed",
+    "public": "passed",
+    "selectedOperationsPassedToWizard": 1,
+    "resultToDiagnosisClicks": 1,
+    "aiSectionsObserved": 6,
+    "caseContextSurvivedRefresh": true,
+    "legacyDeepLinks": 5
+  },
+  "newExecutionOrAiCallPerformed": false
+}

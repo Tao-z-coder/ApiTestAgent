@@ -1,0 +1,70 @@
+Schemathesis v4.33.1
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:35725/openapi.json (in 0.29s)
+
+     Base URL:         http://127.0.0.1:35725
+     Specification:    Open API 3.0.3
+     Operations:       3 selected / 3 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✓
+     Accepts backslash and control characters in URL paths:    ✓
+
+ ❌  Stateful (in 9.92s)
+
+     Scenarios:    45
+     API Links:    4 covered / 4 selected / 4 total (1 inferred)
+
+     ✅ 41 passed  ❌ 4 failed
+
+=================================== FAILURES ===================================
+________________________________ Stateful tests ________________________________
+1. Test Case ID: A8VuRk
+
+- ST301 Deleted resource still available
+
+    The API did not return a `HTTP 404 Not Found` response (got `HTTP 200 OK`) for a resource that was previously deleted.
+
+    The resource was deleted with `DELETE /items/1`
+
+[200] OK:
+
+    `{"id": 1, "name": "0"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "0"}' http://127.0.0.1:35725/items
+    curl -X DELETE http://127.0.0.1:35725/items/1
+    curl -X GET http://127.0.0.1:35725/items/1
+
+    st replay A8VuRk
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 3/3
+  Tested: 3
+
+Test Phases:
+  ⏭  Examples (disabled)
+  ⏭  Coverage (disabled)
+  ⏭  Fuzzing (disabled)
+  ❌ Stateful
+
+Failures:
+  ❌ ST301 Deleted resource still available: 1
+
+For more information, run `st explain ST301`.
+
+Test cases:
+  253 generated, 1 found 1 unique failure
+
+Reports:
+  - JUnit: /data/Apitest/e2e/stateful-capability/use-after-delete/junit-20261110T210721Z.xml
+  - NDJSON: /data/Apitest/e2e/stateful-capability/use-after-delete/ndjson-20261110T210721Z.ndjson
+
+Seed: 176562952284008623572509123621339783662
+
+============================= 1 failure in 10.02s ==============================

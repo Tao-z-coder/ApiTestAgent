@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="1" skipped="0" tests="1" time="9.717279">
+  <testsuite name="schemathesis" hostname="vm-0-10-ubuntu" errors="0" failures="1" skipped="0" tests="1" time="9.717279">
+    <testcase name="Stateful tests" time="9.717279">
+      <failure type="failure" message="ST301">1. Test Case ID: A8VuRk
+
+- ST301 Deleted resource still available
+
+    The API did not return a `HTTP 404 Not Found` response (got `HTTP 200 OK`) for a resource that was previously deleted.
+
+    The resource was deleted with `DELETE /items/1`
+
+[200] OK:
+
+    `{"id": 1, "name": "0"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "0"}' http://127.0.0.1:35725/items
+    curl -X DELETE http://127.0.0.1:35725/items/1
+    curl -X GET http://127.0.0.1:35725/items/1</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

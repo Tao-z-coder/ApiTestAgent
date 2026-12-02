@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="0" skipped="0" tests="2" time="0.162751">
+  <testsuite name="schemathesis" hostname="vm-0-10-ubuntu" errors="0" failures="0" skipped="0" tests="2" time="0.162751">
+    <testcase name="POST /echo" time="0.139343" />
+    <testcase name="GET /items/{id}" time="0.023408" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+{
+  "jobId": "af16b497-1b7c-4e3c-a3bb-09fa4c46a1ad",
+  "runId": "60c1d89f-dcb9-463e-abc7-bfe4c44f07da",
+  "caseId": "9cc633ad-5fc0-3d47-be50-5765ab006fe7",
+  "status": "completed",
+  "model": "deepseek-flash",
+  "resultLength": 2813,
+  "listCount": 1
+}

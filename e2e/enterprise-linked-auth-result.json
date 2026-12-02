@@ -1,0 +1,17 @@
+{
+  "runId": "60c1d89f-dcb9-463e-abc7-bfe4c44f07da",
+  "projectId": "ffa52ca7-ab26-4b8e-9851-4b9fa0352080",
+  "status": "failed",
+  "generatedCases": 21,
+  "operationStats": {
+    "total": 5,
+    "passed": 0,
+    "failed": 5,
+    "error": 0,
+    "skipped": 0
+  },
+  "snapshotRedacted": true,
+  "reportFilesChecked": 28,
+  "planHeaderRemoved": true,
+  "tempCredentialRemoved": true
+}

@@ -1,0 +1,32 @@
+$ date +%Y-%m-%d %H:%M:%S %Z
+2026-11-10 01:20:01 CST
+exit=0
+
+$ systemctl is-active nginx apitest-backend apitest-fixture
+active
+active
+active
+exit=0
+
+$ docker inspect -f {{.State.Status}} apitest-mysql
+running
+exit=0
+
+$ curl --noproxy * -sS -m 5 -o /dev/null -w page=%{http_code}
+ http://152.136.19.189:30002/
+page=200
+exit=0
+
+$ curl --noproxy * -sS -m 5 -o /dev/null -w api=%{http_code}
+ http://152.136.19.189:30002/api/overview/metrics
+api=200
+exit=0
+
+$ curl --noproxy * -sS -m 5 -o /dev/null -w junit=%{http_code}
+ http://152.136.19.189:30002/api/runs/06efc56d-0296-4c02-a3ac-b54282d56050/artifacts/junit
+junit=200
+exit=0
+
+target_plan_auth_headers=0
+
+temporary_token_file_exists=False

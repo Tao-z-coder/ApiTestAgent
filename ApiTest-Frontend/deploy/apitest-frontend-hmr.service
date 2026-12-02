@@ -1,0 +1,23 @@
+[Unit]
+Description=API testing platform frontend live-edit server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apitest
+Group=apitest
+WorkingDirectory=/data/Apitest/ApiTest-Frontend
+Environment=NODE_PATH=/var/lib/apitest/frontend-hmr-deps/node_modules
+Environment=ESBUILD_BINARY_PATH=/var/lib/apitest/frontend-hmr-deps/node_modules/@esbuild/linux-x64/bin/esbuild
+ExecStartPre=/usr/bin/cp /data/Apitest/ApiTest-Frontend/vite.hmr.config.ts /data/apitest-runtime/frontend-vite-cache/vite.hmr.config.ts
+ExecStart=/usr/bin/node /data/Apitest/ApiTest-Frontend/node_modules/vite/bin/vite.js --config /data/apitest-runtime/frontend-vite-cache/vite.hmr.config.ts
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data/apitest-runtime/frontend-vite-cache
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

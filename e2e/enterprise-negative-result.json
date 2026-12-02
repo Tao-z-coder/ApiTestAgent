@@ -1,0 +1,17 @@
+{
+  "invalidUrl": 400,
+  "invalidSchema": 400,
+  "crossProjectDocument": 404,
+  "emptyPlan": 400,
+  "invalidAiCase": 404,
+  "invalidDefectStatus": 400,
+  "concurrentRuns": [
+    "8e56bbd4-8a37-43c8-abe7-39f4a12ebd1f",
+    "f4b77047-50a7-4ef3-821c-2d1370004ff9"
+  ],
+  "concurrentStatuses": {
+    "8e56bbd4-8a37-43c8-abe7-39f4a12ebd1f": "passed",
+    "f4b77047-50a7-4ef3-821c-2d1370004ff9": "passed"
+  },
+  "duplicateSubmissionsCreateDistinctRuns": true
+}

@@ -1,0 +1,10 @@
+{
+  "projectId": "1e15c156-8cba-4a6d-ba4e-753481061fa1",
+  "environmentId": "c7aad7d3-65c9-4ffc-83c9-0f34969d2898",
+  "planId": "71577ed4-7fa2-4201-9a10-5090679b1f49",
+  "runId": "81ba9f48-69c9-49b9-989b-94bd7570fc59",
+  "status": "passed",
+  "authConfigured": true,
+  "probeStatus": 404,
+  "secretAbsentFromApi": true
+}

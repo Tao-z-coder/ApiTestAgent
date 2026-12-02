@@ -1,0 +1,14 @@
+{
+  "profile": "product-admin",
+  "canonicalMap": "UX-CONTRACT.md",
+  "sourceRoots": ["src"],
+  "requiredCapabilities": ["Select/Listbox", "Form", "Scrollbar", "Toast", "CRUD"],
+  "ownership": {
+    "Select/Listbox": "native"
+  },
+  "commands": {
+    "build": "npm run build",
+    "audit": "python3 scripts/premium_audit.py . --mode strict"
+  },
+  "requiredCommands": ["build", "audit"]
+}

@@ -1,0 +1,8 @@
+{
+  "environmentId": "9b92bbf2-83d6-4675-a1d5-fce064d230da",
+  "runId": "61e36af3-61ea-45a4-88f4-0a2f1b7a702f",
+  "status": "passed",
+  "variableBaseUrlResolved": "http://127.0.0.1:19090",
+  "copiedAuthRetained": true,
+  "secretAbsentFromDatabaseApiAndSnapshot": true
+}

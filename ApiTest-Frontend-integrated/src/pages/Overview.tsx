@@ -1,0 +1,46 @@
+import { Link } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { enterpriseApi } from '../api/enterprise'
+import { useProject } from '../components/ProjectContext'
+import StatusChip from '../components/ui/StatusChip'
+import { formatDateTime } from '../utils/format'
+import { defectStatusLabels } from '../utils/defectStatus'
+import Icon from '../components/ui/Icon'
+
+export default function Overview() {
+  const { projectId, projects, loading } = useProject()
+  const metrics = useQuery({ queryKey: ['project-overview', projectId], queryFn: () => enterpriseApi.projectOverview(projectId), enabled: Boolean(projectId) })
+  const docs = useQuery({ queryKey: ['documents', projectId], queryFn: () => enterpriseApi.listDocuments(projectId), enabled: Boolean(projectId) })
+  const environments = useQuery({ queryKey: ['environment-profiles', projectId], queryFn: () => enterpriseApi.listEnvironmentProfiles(projectId), enabled: Boolean(projectId) })
+  const plans = useQuery({ queryKey: ['project-plans', projectId], queryFn: () => enterpriseApi.listPlans(projectId), enabled: Boolean(projectId) })
+  const runs = useQuery({ queryKey: ['project-runs', projectId], queryFn: () => enterpriseApi.listRuns(projectId), enabled: Boolean(projectId) })
+  const defects = useQuery({ queryKey: ['defects', projectId], queryFn: () => enterpriseApi.listDefects(projectId), enabled: Boolean(projectId) })
+  const recent = runs.data?.slice(0, 5) ?? []
+  const activeDefects = (defects.data ?? []).filter((item) => ['open', 'investigating', 'reopened'].includes(item.status))
+  const failedWithoutDefect = (runs.data ?? []).filter((run) => ['failed', 'error'].includes(run.status) &&
+    !(defects.data ?? []).some((defect) => defect.occurrences.some((item) => item.runId === run.runId))).slice(0, 3)
+  const finished = (runs.data ?? []).filter((run) => ['passed', 'failed'].includes(run.status)).slice(0, 12)
+  const passed = finished.reduce((sum, run) => sum + (run.stats?.passed ?? 0), 0)
+  const decided = finished.reduce((sum, run) => sum + (run.stats?.passed ?? 0) + (run.stats?.failed ?? 0) + (run.stats?.error ?? 0), 0)
+  const passRate = decided ? `${(passed / decided * 100).toFixed(1)}%` : '—'
+  const latestReportRun = recent.find((run) => ['passed', 'failed'].includes(run.status)) || finished[0]
+  const preparationReady = Boolean(docs.data?.length && environments.data?.length)
+  const executionReady = finished.length > 0
+  const workflow = [
+    { number: '01', title: '测试准备', detail: `${docs.data?.length ?? 0} 份文档 · ${environments.data?.length ?? 0} 个环境`, to: projectId ? `/projects/${projectId}?view=${docs.data?.length ? 'environment' : 'apis'}` : '/projects', state: preparationReady ? 'completed' : 'current' },
+    { number: '02', title: '测试计划与执行', detail: `${plans.data?.length ?? 0} 个计划 · ${runs.data?.length ?? 0} 次执行`, to: plans.data?.length ? '/runs' : '/plans/new', state: executionReady ? 'completed' : preparationReady ? 'current' : 'waiting' },
+    { number: '03', title: '结果分析与管理', detail: latestReportRun ? `最近报告：${latestReportRun.status === 'passed' ? '通过' : '发现问题'}` : '等待首份报告', to: latestReportRun ? `/reports/${latestReportRun.runId}` : '/reports', state: executionReady ? 'current' : 'waiting' },
+  ]
+  const currentStep = workflow.find((step) => step.state === 'current') || workflow[0]
+  const currentAction = currentStep.number === '01' ? docs.data?.length ? '配置环境' : '准备接口' : currentStep.number === '02' ? plans.data?.length ? '启动测试' : '创建计划' : '查看报告'
+  return <div className="page-wrap workbench">
+    <div className="workbench-heading"><div><p className="page-eyebrow">API TEST WORKBENCH</p><h1 className="workbench-headline">让接口测试更高效，让质量风险更可控</h1></div><Link className="btn-primary" to={projectId ? `/projects/${projectId}` : '/projects'}>进入项目空间 ↗</Link></div>
+    {!projectId ? <div className="workspace-empty"><strong>{loading ? '正在加载项目…' : projects.length ? '请选择项目' : '还没有项目'}</strong><p>项目将接口、环境与测试历史保存在同一工作空间。</p><Link className="btn-primary" to="/projects">{projects.length ? '选择项目' : '创建项目'}</Link></div> : <>
+      <section className="workbench-route" aria-label="接口测试工作流"><div className="workbench-route-main"><h2 className="workbench-route-title">测试工作流</h2><nav className="workbench-route-track" aria-label="按阶段进入测试">{workflow.map((step, index) => <Link key={step.number} to={step.to} className="workbench-route-step" data-state={step.state} data-target-current={workflow[index + 1]?.state === 'current'} aria-current={step.state === 'current' ? 'step' : undefined}><span className="workbench-route-node">{step.number}</span><span className="workbench-route-copy"><strong>{step.title}</strong><small>{step.state === 'completed' ? '已就绪' : step.state === 'current' ? '下一步' : '等待中'} · {step.detail}</small></span></Link>)}</nav><Link className="workbench-route-action" to={currentStep.to}>{currentAction}<span aria-hidden="true">→</span></Link></div></section>
+      <section className="workbench-stat-grid" aria-label="当前项目指标"><Link className="workbench-stat" data-tone="blue" to={`/projects/${projectId}?view=apis`}><span className="workbench-stat-head"><span>接口资产</span><span className="workbench-stat-icon"><Icon name="document" /></span></span><strong>{metrics.isLoading ? '…' : metrics.data?.operationCount ?? '—'}</strong><small>最新文档版本去重</small></Link><Link className="workbench-stat" data-tone="green" to="/runs"><span className="workbench-stat-head"><span>近 12 次接口通过率</span><span className="workbench-stat-icon"><Icon name="activity" /></span></span><strong>{runs.isLoading ? '…' : passRate}</strong><small>按接口结果，跳过项不计入</small></Link><Link className="workbench-stat" data-tone="violet" to="/runs"><span className="workbench-stat-head"><span>生成 HTTP 输入</span><span className="workbench-stat-icon"><Icon name="play" /></span></span><strong>{metrics.isLoading ? '…' : metrics.data?.generatedCaseCount ?? '—'}</strong><small>历史执行累计</small></Link><Link className="workbench-stat" data-tone="amber" to="/defects"><span className="workbench-stat-head"><span>待处理缺陷</span><span className="workbench-stat-icon"><Icon name="defect" /></span></span><strong>{defects.isLoading ? '…' : activeDefects.length}</strong><small>当前项目</small></Link></section>
+      <div className="workbench-columns"><section className="workbench-section"><div className="workspace-section-head"><div><p className="page-eyebrow">NEEDS ATTENTION</p><h2>需要处理</h2></div><Link className="surface-link" to={`/defects`}>缺陷管理 →</Link></div>{defects.isLoading || runs.isLoading ? <div className="panel-state !min-h-24" role="status">正在汇总异常…</div> : !activeDefects.length && !failedWithoutDefect.length ? <div className="workbench-quiet"><strong>当前没有待处理项</strong><span>继续执行测试后，这里会显示需要复查的证据。</span></div> : <div className="workspace-simple-list">{activeDefects.slice(0, 4).map((item) => <Link key={item.id} to={`/defects/${item.id}`}><span>{item.title}<small>缺陷 · {item.occurrences.length} 次出现</small></span><span className="status-chip" data-tone="warning">{defectStatusLabels[item.status] || item.status}</span></Link>)}{failedWithoutDefect.map((run) => <Link key={run.runId} to={`/reports/${run.runId}`}><span>{run.planName}<small>运行 · {formatDateTime(run.startedAt)}</small></span><StatusChip status={run.status} /></Link>)}</div>}</section>
+        <section className="workbench-section"><div className="workspace-section-head"><div><p className="page-eyebrow">RECENT RUNS</p><h2>最近执行</h2></div><Link className="surface-link" to="/runs">全部任务 →</Link></div>{runs.isLoading ? <div className="panel-state !min-h-24" role="status">正在读取任务…</div> : !recent.length ? <div className="workbench-quiet"><strong>还没有运行记录</strong><span>从执行中心启动已保存的计划。</span></div> : <div className="workspace-simple-list">{recent.map((run) => <Link key={run.runId} to={`/tasks/${run.runId}?view=${['queued','running'].includes(run.status) ? 'run' : 'results'}`}><span>{run.planName}<small>{formatDateTime(run.startedAt)} · {run.generatedCases ?? 0} 个输入</small></span><StatusChip status={run.status} /></Link>)}</div>}</section></div>
+      <section className="workbench-trend"><div className="workspace-section-head"><div><p className="page-eyebrow">QUALITY TREND</p><h2>最近执行质量</h2></div><span>按完成运行的 Operation 计数</span></div>{finished.length ? <div className="workbench-trend-bars" role="img" aria-label={finished.map((run) => `${run.planName}：通过 ${run.stats?.passed ?? 0}，异常 ${(run.stats?.failed ?? 0) + (run.stats?.error ?? 0)}`).join('；')}>{[...finished].reverse().map((run) => { const total = (run.stats?.passed ?? 0) + (run.stats?.failed ?? 0) + (run.stats?.error ?? 0); const ratio = total ? (run.stats?.passed ?? 0) / total : 0; const failureRatio = total ? ((run.stats?.failed ?? 0) + (run.stats?.error ?? 0)) / total : 0; return <Link key={run.runId} to={`/reports/${run.runId}`} title={`${run.planName} · ${(ratio * 100).toFixed(0)}% 通过 / ${(failureRatio * 100).toFixed(0)}% 异常`}><i data-status={run.status} style={{ height: `${Math.max(6, (run.status === 'failed' ? failureRatio : ratio) * 100)}%` }} /><small>{new Date(run.startedAt || '').toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' })}</small></Link> })}</div> : <p className="workspace-muted">完成首次运行后显示趋势。</p>}</section>
+    </>}
+  </div>
+}

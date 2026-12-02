@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ad593b80-66d9-3f72-b774-826709f1559d",
+    "operationId": "",
+    "method": "",
+    "path": "Stateful tests",
+    "status": "failed",
+    "duration": 1.512751,
+    "check": "failure",
+    "failureMessage": "1. Test Case ID: cjmclT\n\n- ST301 Deleted resource still available\n\n    The API did not return a `HTTP 404 Not Found` response (got `HTTP 200 OK`) for a resource that was previously deleted.\n\n    The resource was deleted with `DELETE /items/1`\n\n[200] OK:\n\n    `{\"id\": 1, \"name\": \"0\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Content-Type: application/json' -d '{\"name\": \"0\"}' http://127.0.0.1:41763/items\n    curl -X DELETE http://127.0.0.1:41763/items/1\n    curl -X GET http://127.0.0.1:41763/items/1",
+    "testCaseIds": [
+      "cjmclT"
+    ],
+    "failures": [
+      {
+        "type": "failure",
+        "message": "1. Test Case ID: cjmclT\n\n- ST301 Deleted resource still available\n\n    The API did not return a `HTTP 404 Not Found` response (got `HTTP 200 OK`) for a resource that was previously deleted.\n\n    The resource was deleted with `DELETE /items/1`\n\n[200] OK:\n\n    `{\"id\": 1, \"name\": \"0\"}`\n\nReproduce with:\n\n    curl -X POST -H 'Content-Type: application/json' -d '{\"name\": \"0\"}' http://127.0.0.1:41763/items\n    curl -X DELETE http://127.0.0.1:41763/items/1\n    curl -X GET http://127.0.0.1:41763/items/1",
+        "testCaseIds": [
+          "cjmclT"
+        ]
+      }
+    ],
+    "request": null,
+    "response": null,
+    "curl": null
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "projectId": "f822410c-4037-454d-9f9e-4ee879267116",
+  "planId": "cd3db1d5-1f9e-4945-abbd-eaaf23779031",
+  "defectId": "c7a488f9-6d91-4568-8e73-6a530f1cc44a",
+  "initialRun": "451ec5e7-390a-4718-8ca5-779ae3db05d9",
+  "buggyRetestRun": "64d96399-d679-41a9-bdde-46803fbfbd8a",
+  "fixedRetestRun": "3792db62-9036-4436-ac99-56f970ed2adb",
+  "firstStatus": "failed",
+  "unfixedStatus": "reopened",
+  "fixedStatus": "verified",
+  "occurrences": 2
+}

@@ -1,0 +1,37 @@
+Schemathesis v4.33.1
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:19090/openapi-pass.json (in
+ 0.28s)
+
+     Base URL:         http://127.0.0.1:19090
+     Specification:    Open API 3.0.3
+     Operations:       2 selected / 2 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✓
+     Accepts backslash and control characters in URL paths:    ✓
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 2/2
+  Tested: 0
+  Skipped: 2
+
+Test Phases:
+  ⏭  Examples (disabled)
+  ⏭  Coverage (disabled)
+  ⏭  Fuzzing (disabled)
+  ⏭  Stateful (not applicable)
+
+Test cases:
+  No test cases were generated
+
+Reports:
+  - JUnit: /data/Apitest/e2e/stateful-capability/no-links/junit-20261110T211143Z.xml
+
+Seed: 115311785458634324850894919891408727021
+
+======================== No links for stateful testing =========================

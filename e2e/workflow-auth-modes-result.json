@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "bearer",
+    "runId": "1d779b30-4f85-4a72-bf69-8c94db0e4fad",
+    "generatedCases": 1,
+    "status": "passed",
+    "authConfigured": true,
+    "outputSanitized": true
+  },
+  {
+    "kind": "basic",
+    "runId": "22edc556-bf72-4c9f-aef8-5a21699feba3",
+    "generatedCases": 1,
+    "status": "passed",
+    "authConfigured": true,
+    "outputSanitized": true
+  },
+  {
+    "kind": "custom",
+    "runId": "bb9473f2-e5e3-41c3-834e-41c3f16cb4f3",
+    "generatedCases": 1,
+    "status": "passed",
+    "authConfigured": true,
+    "outputSanitized": true
+  }
+]

@@ -1,0 +1,76 @@
+async (page) => {
+  page.setDefaultTimeout(10000);
+  const base = 'http://127.0.0.1:30017';
+  const expected = ['接口测试智能体', '性能测试与分析智能体', 'Web测试智能体', '移动端测试智能体', '技术规范审查智能体', '兼容性适配智能体'];
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const check = (value, message) => { if (!value) throw new Error(message); };
+  const visit = async path => { await page.goto(base + path, {waitUntil:'networkidle'}); };
+  const toggle = () => page.locator('.sidebar-nav').getByRole('button', {name:'专业测试', exact:true});
+  const submenu = () => page.locator('#professional-agent-navigation');
+  const screenshot = async name => page.screenshot({path:`output/playwright/${name}.png`,fullPage:true,animations:'disabled'});
+  await page.setViewportSize({width:1440,height:1000});
+  await visit('/');
+  const project = await page.locator('#topbar-project').inputValue();
+  await toggle().click();
+  await page.waitForURL(base + '/professional');
+  check(await page.locator('.agent-card').count() === 6, 'Professional navigation shows agent cards');
+  check(await toggle().getAttribute('aria-expanded') === 'true', 'Disclosure state');
+  check((await submenu().locator('.professional-agent-name').allTextContents()).join('|') === expected.join('|'), 'Six requested agent names and order');
+  check(await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).count() === 1, 'API name is the function disclosure');
+  check(await submenu().locator('.professional-agent-item').count() === 6, 'Six configured UI entries');
+  await screenshot('07-professional-submenu');
+  await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).click();
+    await page.locator('#api-function-navigation').getByRole('link',{name:'工作台',exact:true}).click();
+  await page.waitForURL(base + '/agents/api');
+  check(await page.locator('.app-sidebar').count() === 1 && await page.locator('.app-topbar').count() === 1, 'Single application shell');
+  check((await page.locator('.agent-module-item').allTextContents()).join('|') === '工作台|测试计划|执行中心|用例库|测试报告|缺陷管理', 'API workspace navigation preserved');
+  check(await page.locator('#topbar-project').inputValue() === project, 'Project context retained');
+  await screenshot('08-direct-api-workspace');
+  await page.getByRole('navigation',{name:'面包屑'}).getByRole('link',{name:'专业测试',exact:true}).click();
+  await page.waitForURL(base + '/professional');
+  await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).waitFor({state:'visible'});
+  await page.reload({waitUntil:'networkidle'});
+  check(await toggle().getAttribute('aria-expanded') === 'true', 'Professional deep link and refresh expand the submenu');
+  await page.goBack();
+  await page.waitForURL(base + '/agents/api');
+  await page.goForward();
+  await page.waitForURL(base + '/professional');
+  await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).waitFor({state:'visible'});
+  await visit('/');
+  await toggle().focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(base + '/professional');
+  await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#api-function-navigation').getByRole('link',{name:'工作台',exact:true}).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(base + '/agents/api');
+  await visit('/');
+  await page.getByRole('button',{name:'折叠主导航',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('.app-sidebar').getBoundingClientRect().width === 64);
+  check(await submenu().isHidden(), 'Collapsed rail hides nested items');
+  await toggle().click();
+  await page.waitForFunction(()=>document.querySelector('.app-sidebar').getBoundingClientRect().width === 208);
+  await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).waitFor({state:'visible'});
+  for (const width of [1440,1024,768,375]) {
+    await page.setViewportSize({width,height:1000});
+    await visit('/');
+    if (width <= 760) await page.getByRole('button',{name:'打开导航菜单',exact:true}).click();
+    await toggle().click();
+    if (width <= 760) await page.getByRole('button',{name:'打开导航菜单',exact:true}).click();
+    await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).waitFor({state:'visible'});
+    const size = await page.locator('.app-sidebar').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
+    check(size.scroll <= size.client + 1, `Submenu text overflows at ${width}px`);
+    if (width <= 760) {
+      check(await page.locator('.app-sidebar').evaluate(el=>el.classList.contains('is-open')), 'Mobile disclosure keeps the drawer open');
+      await screenshot('09-professional-submenu-mobile');
+    }
+    await submenu().getByRole('button',{name:'接口测试智能体',exact:true}).click();
+    await page.locator('#api-function-navigation').getByRole('link',{name:'工作台',exact:true}).click();
+    await page.waitForURL(base + '/agents/api');
+    if (width <= 760) check(await page.locator('.app-sidebar').evaluate(el=>el.inert), 'Mobile entry closes navigation');
+  }
+  check(!errors.length, errors.join('; '));
+  return {agents:expected,professionalCards:true,nameToggle:true,projectContext:true,apiModules:6,singleSidebar:true,refreshAndHistory:true,keyboard:true,collapsedRail:true,widths:[1440,1024,768,375],mobile:true,pageErrors:errors};
+}

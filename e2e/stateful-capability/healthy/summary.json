@@ -1,0 +1,16 @@
+{
+  "case": "healthy",
+  "exitCode": 0,
+  "created": 58,
+  "linkedGet": 91,
+  "linkedDelete": 66,
+  "getAfterDelete": 61,
+  "statusCodes": [],
+  "missingLinks": false,
+  "reportFiles": [
+    "cli-output.txt",
+    "junit-20261110T210708Z.xml",
+    "ndjson-20261110T210708Z.ndjson",
+    "requests.json"
+  ]
+}

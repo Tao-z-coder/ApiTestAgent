@@ -1,0 +1,9 @@
+# Local build and verification outputs. Historical tracked dependencies remain unchanged.
+premium-audit.json
+.playwright-cli/
+dist/
+node_modules/
+
+# Integrated release and browser evidence
+dist-integrated/
+output/playwright/

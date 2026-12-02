@@ -1,0 +1,23 @@
+{
+  "projectId": "b1d91318-a375-4a04-adf0-752de932078d",
+  "documentId": "56c01be8-39af-4612-9576-de0e2874c726",
+  "operationIds": [
+    "createItem",
+    "getItem",
+    "deleteItem"
+  ],
+  "planId": "c4c04d6b-6d6f-4d7c-9739-465c6db7ca31",
+  "runId": "0ee5c276-c5de-4f1e-9d38-b17267387541",
+  "status": "passed",
+  "stats": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "generatedCases": 18,
+  "caseStatuses": [
+    "passed"
+  ]
+}

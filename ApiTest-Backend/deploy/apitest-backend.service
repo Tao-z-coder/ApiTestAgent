@@ -1,0 +1,22 @@
+[Unit]
+Description=API fuzz test platform backend
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apitest
+Group=apitest
+WorkingDirectory=/var/lib/apitest
+EnvironmentFile=/etc/apitest/backend.env
+ExecStart=/usr/bin/java -jar /opt/apitest/backend.jar
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/apitest
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

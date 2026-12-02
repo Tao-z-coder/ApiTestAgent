@@ -1,0 +1,37 @@
+async (page) => {
+  const base = 'http://127.0.0.1:30012';
+  const project = '1e15c156-8cba-4a6d-ba4e-753481061fa1';
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/projects/${project}?view=environment`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /受控测试环境/ }).click();
+  await page.getByRole('button', { name: '编辑配置' }).click();
+  const dialog = page.getByRole('dialog', { name: /编辑环境/ });
+  await dialog.getByRole('tab', { name: '鉴权' }).click();
+  if (await dialog.locator('#env-auth-secret').inputValue()) throw new Error('saved secret visible in edit form');
+  await dialog.getByRole('tab', { name: '基础' }).click();
+  await dialog.getByRole('textbox', { name: '用途说明' }).fill('浏览器配置体验验收');
+  await dialog.getByRole('button', { name: '保存环境' }).click();
+  await dialog.waitFor({ state: 'hidden' });
+  await page.getByRole('region', { name: '环境详情' }).getByText('浏览器配置体验验收').waitFor();
+  await page.getByRole('button', { name: '检查连通性 →' }).click();
+  await page.getByText(/已连接，目标返回 HTTP 404/).waitFor();
+  await page.getByRole('button', { name: '新建环境' }).click();
+  const create = page.getByRole('dialog', { name: '新建测试环境' });
+  const name = `浏览器环境 ${Date.now()}`;
+  await create.getByRole('textbox', { name: '环境名称 *' }).fill(name);
+  await create.getByRole('textbox', { name: 'Base URL *' }).fill('http://127.0.0.1:19090');
+  await create.getByRole('combobox', { name: '环境类型' }).selectOption('development');
+  await create.getByRole('tab', { name: '鉴权' }).click();
+  await create.getByRole('combobox', { name: '鉴权方式' }).selectOption('api_key');
+  await create.getByRole('textbox', { name: 'Header 名称' }).fill('X-Test-Token');
+  await create.locator('#env-auth-secret').fill('fixture-secret');
+  await create.getByRole('button', { name: '保存环境' }).click();
+  await page.getByRole('heading', { name }).waitFor();
+  if ((await page.locator('main').innerText()).includes('fixture-secret')) throw new Error('secret shown after save');
+  await page.screenshot({ path: '/data/Apitest/e2e/ux-environment-after-1440.png', fullPage: true });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.reload({ waitUntil: 'networkidle' });
+  const overflow = await page.evaluate(() => document.querySelector('.app-main')?.scrollWidth > document.querySelector('.app-main')?.clientWidth + 2);
+  if (overflow) throw new Error('mobile environment overflow');
+  return { project, created: name, encryptedEditMask: true, probeHttp404Reachable: true, mobileOverflow: false };
+}

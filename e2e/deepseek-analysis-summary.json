@@ -1,0 +1,9 @@
+{
+  "runId": "60c1d89f-dcb9-463e-abc7-bfe4c44f07da",
+  "caseId": "MQGh1y",
+  "model": "deepseek-flash",
+  "sseChunks": 662,
+  "characters": 1371,
+  "done": true,
+  "resultFile": "/data/Apitest/e2e/deepseek-analysis-result.md"
+}

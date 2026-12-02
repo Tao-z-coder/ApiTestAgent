@@ -1,0 +1,90 @@
+async (page) => {
+  const base = 'http://127.0.0.1:30017';
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const check = (condition, message) => { if (!condition) throw new Error(message); };
+  const visit = async path => { const response = await page.goto(base + path, {waitUntil:'networkidle'}); check(response.status() === 200, `HTTP ${response.status()} ${path}`); await page.locator('main h1').first().waitFor(); };
+  const state = async () => page.evaluate(() => ({context:document.querySelector('.unified-shell').dataset.navigationContext, sidebars:document.querySelectorAll('.app-sidebar').length, headers:document.querySelectorAll('.app-topbar').length, width:document.querySelector('.app-sidebar').getBoundingClientRect().width, doc:document.documentElement.scrollWidth, viewport:window.innerWidth, main:document.querySelector('.app-main').scrollWidth, client:document.querySelector('.app-main').clientWidth, items:[...document.querySelectorAll('.sidebar-nav > ul > li > .nav-item')].map(i=>i.textContent), modules:[...document.querySelectorAll('.agent-module-item')].map(i=>i.textContent), selected:document.querySelector('.agent-module-navigation [aria-current="page"]')?.getAttribute('href')}));
+  const screenshot = async name => page.screenshot({path:`output/playwright/${name}.png`,fullPage:true,animations:'disabled',style:'.app-shell{height:auto!important;min-height:100vh}.app-frame{min-height:calc(100vh - 64px)}.app-main{overflow:visible!important}'});
+  await page.setViewportSize({width:1440,height:1000});
+  await visit('/professional');
+  check((await state()).items.length === 16, 'global menu count');
+  await screenshot('01-professional');
+  const project = await page.locator('#topbar-project').inputValue();
+  if (await page.locator('.api-agent-entry').getByRole('button',{name:'接口测试智能体',exact:true}).getAttribute('aria-expanded') !== 'true') await page.locator('.api-agent-entry').getByRole('button',{name:'接口测试智能体',exact:true}).click();
+  await page.locator('#api-function-navigation').getByRole('link',{name:'工作台',exact:true}).click();
+  await page.waitForURL('**/agents/api');
+  check((await state()).modules.join(',') === '工作台,测试计划,执行中心,用例库,测试报告,缺陷管理', 'API menu order');
+  check((await state()).width === 208, 'expanded width');
+  check((await state()).sidebars === 1 && (await state()).headers === 1, 'duplicate shell');
+  const modules = [['/agents/api','工作台'],['/plans','测试计划'],['/runs','执行中心'],['/cases','用例库'],['/reports','测试报告'],['/defects','缺陷管理']];
+  for (const [path,label] of modules) {
+    await page.locator('.agent-module-navigation').getByRole('link',{name:label,exact:true}).click();
+    await page.waitForURL(base+path);
+    await page.waitForLoadState('networkidle');
+    check((await state()).selected === path, `selection ${path}`);
+    check(await page.getByRole('navigation',{name:'面包屑'}).getByRole('link',{name:'专业测试',exact:true}).count() === 1,'breadcrumb parent');
+    await screenshot(`module-${path.split('/').pop()}`);
+  }
+  await page.locator('.agent-module-navigation').getByRole('link',{name:'测试计划',exact:true}).click();
+  await page.locator('.agent-module-navigation').getByRole('link',{name:'执行中心',exact:true}).click();
+  await page.goBack(); check((await state()).selected === '/plans','Back restore');
+  await page.goForward(); check((await state()).selected === '/runs','Forward restore');
+  await page.getByRole('button',{name:'折叠主导航',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('.app-sidebar').getBoundingClientRect().width === 64);
+  check(await page.locator('.agent-module-navigation').isHidden(),'collapsed descendants');
+  await page.reload({waitUntil:'networkidle'}); check((await state()).width === 64,'collapse refresh persistence');
+  await screenshot('03-collapsed');
+  await page.getByRole('navigation',{name:'面包屑'}).getByRole('link',{name:'专业测试',exact:true}).click();
+  check((await state()).context === 'global' && (await state()).items.length === 16,'return global');
+  check(await page.locator('#topbar-project').inputValue() === project,'project retained on return');
+  await page.getByRole('link',{name:'恢复工作',exact:false}).click();
+  await page.waitForURL('**/runs');
+  await page.getByRole('button',{name:'展开主导航',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('.app-sidebar').getBoundingClientRect().width === 208);
+  await page.getByRole('button',{name:'切换测试智能体',exact:true}).click();
+  const dialog = page.getByRole('dialog',{name:'切换测试智能体'});
+  await dialog.waitFor();
+  check(await dialog.getByRole('link',{name:'接口测试智能体',exact:true}).count() === 1,'only integrated agents actionable');
+  await screenshot('04-agent-switcher');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+  check(await page.getByRole('button',{name:'切换测试智能体',exact:true}).evaluate(el=>el === document.activeElement),'switcher focus restore');
+  await page.getByRole('navigation',{name:'面包屑'}).getByRole('link',{name:'专业测试',exact:true}).click();
+  check((await state()).context === 'global','breadcrumb return');
+  await visit('/reports?view=ai');
+  await page.reload({waitUntil:'networkidle'});
+  check(page.url().endsWith('/reports?view=ai') && (await state()).selected === '/reports','query refresh');
+  const paths = ['/', '/professional', '/tool/systems', '/tool/tasks', '/tool/impact', '/tool/assets', '/tool/knowledge', '/tool/management', ...modules.map(item=>item[0]), '/plans/new', '/projects'];
+  let states = 0;
+  for (const width of [1920,1440,1024,768,375]) {
+    await page.setViewportSize({width,height:1000});
+    for (const path of paths) {
+      await visit(path);
+      const s = await state();
+      check(s.sidebars === 1 && s.headers === 1, `duplicate shell ${width} ${path}`);
+      check(s.doc <= width+2 && s.main <= s.client+2, `overflow ${width} ${path} ${JSON.stringify(s)}`);
+      states++;
+    }
+  }
+  await page.setViewportSize({width:375,height:900});
+  await visit('/agents/api');
+  check(await page.locator('.app-sidebar').evaluate(el=>el.inert),'mobile closed inert');
+  await page.getByRole('button',{name:'打开导航菜单',exact:true}).click();
+  check(await page.locator('.app-topbar').evaluate(el=>el.inert),'mobile header inert');
+  check(await page.locator('.app-content-column').evaluate(el=>el.inert),'mobile content inert');
+  await page.keyboard.press('Shift+Tab');
+  check(await page.locator('.app-sidebar').evaluate(el=>el.contains(document.activeElement)),'mobile focus trap');
+  await screenshot('05-mobile-navigation');
+  await page.keyboard.press('Escape');
+  check(await page.getByRole('button',{name:'打开导航菜单',exact:true}).evaluate(el=>el === document.activeElement),'mobile focus restored');
+  await page.getByRole('button',{name:'切换测试智能体',exact:true}).click();
+  await page.getByRole('dialog',{name:'切换测试智能体'}).waitFor();
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  check(await page.locator('.professional-disclosure').evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration)<=.001),'reduced motion');
+  await page.setViewportSize({width:1440,height:1000});
+  await visit('/'); await screenshot('00-global-workbench');
+  check(errors.length === 0, `script errors ${errors.join('; ')}`);
+  return {states, sidebarCount:1, headerCount:1, expandedWidth:208, collapsedWidth:64, modules:6, history:true, refresh:true, queryRestore:true, returnAndResume:true, projectRetained:true, switcherFocus:true, mobileFocus:true, reducedMotion:true, pageErrors:errors};
+}

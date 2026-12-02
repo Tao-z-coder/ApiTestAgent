@@ -1,0 +1,37 @@
+$ date +%Y-%m-%d %H:%M:%S %Z
+2026-11-09 20:33:46 CST
+exit=0
+
+$ systemctl is-active nginx apitest-backend apitest-fixture
+active
+active
+active
+exit=0
+
+$ docker inspect -f {{.Name}} {{.State.Status}} apitest-mysql
+/apitest-mysql running
+exit=0
+
+$ ss -lnt ( sport = :30002 or sport = :18082 or sport = :31140 or sport = :19090 )
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:Port
+LISTEN 0      32768           127.0.0.1:31140      0.0.0.0:*   
+LISTEN 0      5               127.0.0.1:19090      0.0.0.0:*   
+LISTEN 0      511               0.0.0.0:30002      0.0.0.0:*   
+LISTEN 0      100    [::ffff:127.0.0.1]:18082            *:*   
+LISTEN 0      511                  [::]:30002         [::]:*   
+exit=0
+
+$ curl --noproxy * -sS -m 5 -o /dev/null -w public_home=%{http_code}
+ http://152.136.19.189:30002/
+public_home=200
+exit=0
+
+$ curl --noproxy * -sS -m 5 -o /dev/null -w public_api=%{http_code}
+ http://152.136.19.189:30002/api/overview/metrics
+public_api=200
+exit=0
+
+$ curl --noproxy * -sS -m 5 -o /dev/null -w fixture=%{http_code}
+ http://127.0.0.1:19090/health
+fixture=200
+exit=0

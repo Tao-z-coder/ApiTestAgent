@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "navItems": 9,
+    "medianTitleReadyMs": 682,
+    "reportChunkBytes": 402653
+  },
+  "after": {
+    "navItems": 3,
+    "medianTitleReadyMs": 689,
+    "reportChunkBytes": 9839,
+    "fullFlowDistinctPathnames": 4,
+    "resultToDiagnosisClicks": 1
+  },
+  "measurementNote": "Single runs on the same host; no statistically supported overall load-time speedup claim."
+}

@@ -1,0 +1,33 @@
+{
+  "case": "platform-healthy",
+  "exitCode": 0,
+  "created": 5,
+  "linkedGet": 8,
+  "linkedDelete": 5,
+  "getAfterDelete": 5,
+  "statusCodes": [],
+  "missingLinks": false,
+  "reportFiles": [
+    "platform-cases.json",
+    "platform-run.json",
+    "requests.json"
+  ],
+  "projectId": "b1d91318-a375-4a04-adf0-752de932078d",
+  "planId": "c4c04d6b-6d6f-4d7c-9739-465c6db7ca31",
+  "runId": "0ee5c276-c5de-4f1e-9d38-b17267387541",
+  "runStatus": "passed",
+  "runStats": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "reportCaseCount": 1,
+  "reportFailureCodes": [],
+  "operationIds": [
+    "createItem",
+    "getItem",
+    "deleteItem"
+  ]
+}

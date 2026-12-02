@@ -1,0 +1,37 @@
+{
+  "case": "platform-use-after-delete",
+  "exitCode": 1,
+  "created": 1,
+  "linkedGet": 1,
+  "linkedDelete": 1,
+  "getAfterDelete": 1,
+  "statusCodes": [
+    "ST301"
+  ],
+  "missingLinks": false,
+  "reportFiles": [
+    "platform-cases.json",
+    "platform-run.json",
+    "requests.json"
+  ],
+  "projectId": "e8b20521-9406-4a71-a128-925db3f31267",
+  "planId": "d249e5f2-1a50-4814-9939-6f80e74f8219",
+  "runId": "0042a396-02e5-4152-b380-1772b0eeaaa4",
+  "runStatus": "failed",
+  "runStats": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+  },
+  "reportCaseCount": 1,
+  "reportFailureCodes": [
+    "ST301"
+  ],
+  "operationIds": [
+    "createItem",
+    "getItem",
+    "deleteItem"
+  ]
+}

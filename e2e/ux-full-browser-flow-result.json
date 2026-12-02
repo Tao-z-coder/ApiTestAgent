@@ -1,0 +1,20 @@
+{
+  "projectId": "a254e075-e3f0-4fe4-9bcb-d2412f1072b6",
+  "documentId": "ad710044-7545-4a3b-b23d-2aa6501a0556",
+  "environmentId": "ec1f77b0-cf97-4ca3-84bb-6a8203965433",
+  "planId": "ab274466-18e1-478d-b7e5-93cf6a66ed96",
+  "runId": "3a36900b-1d05-44cd-aae6-1429a1314012",
+  "runStatus": "failed",
+  "generatedCases": 1,
+  "operationStats": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+  },
+  "aiCompletedJobs": 1,
+  "defectId": "44638463-2a4c-43b4-92d9-c6b3e5f3f495",
+  "defectStatus": "reopened",
+  "defectOccurrences": 2
+}

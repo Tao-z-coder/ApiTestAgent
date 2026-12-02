@@ -1,0 +1,1617 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>智能测试工具 · 专业测试 · 兼容性测试（原型 V6）</title>
+<style>
+:root{
+  --bg:#F4F8FE; --card:#FFFFFF; --line:#E0E9F4; --line2:#EDF1F7;
+  --tx:#142B46; --tx2:#577392; --tx3:#8A9AB0;
+  --pri:#155CCE; --pri-d:#0F4BAE; --pri-l:#E9F3FF;
+  --head:#EDF4FD; --band:#EDF5FF; --tile:#F3F7FD;
+  --ok:#076D55; --ok-bg:#E7F8F1; --ok-bd:#BFEBDD;
+  --warn:#885206; --warn-bg:#FFF3DD; --warn-bd:#F3DDB0;
+  --bad:#B02A2A; --bad-bg:#FDEBEB; --bad-bd:#F3C9C9;
+  --info:#155CCE; --info-bg:#E9F3FF;
+  --mute:#6B7C90; --mute-bg:#F1F4F8;
+  --mono:"Consolas","JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{background:var(--bg);color:var(--tx);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-size:13px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ---------------- 顶栏 ---------------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 26px;z-index:40}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#2E7BF6 0%,#155CCE 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(21,92,206,.22);flex:0 0 40px}
+.brand{margin-left:13px;font-size:20px;font-weight:700;letter-spacing:.4px;color:#142B46}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.avatar-chip{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;border-radius:999px;cursor:pointer}
+.avatar-chip:hover{background:#F4F8FE}
+.avatar{width:28px;height:28px;border-radius:50%;background:#E9F3FF;color:#155CCE;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.avatar-name{font-size:13.5px;color:#33475F}
+.caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #8A9AB0}
+
+/* ---------------- 侧栏 ---------------- */
+.side{position:fixed;top:70px;left:0;bottom:0;width:198px;background:#fff;border-right:1px solid var(--line);padding:12px 0 24px;overflow-y:auto;z-index:30}
+.side::-webkit-scrollbar{width:6px}.side::-webkit-scrollbar-thumb{background:#DCE6F3;border-radius:3px}
+.navgrp{font-size:12px;color:#93A3B8;padding:12px 18px 6px;letter-spacing:.3px}
+.navitem{display:flex;align-items:center;gap:11px;height:36px;margin:1px 8px;padding:0 10px;border-radius:8px;color:#33475F;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.navitem svg{flex:0 0 16px;color:#6F859E}
+.navitem:hover{background:#F5F9FF;color:#142B46}
+.navitem.on{background:#E9F3FF;color:#154D9E;font-weight:600}
+.navitem.on svg{color:#155CCE}
+
+/* ---------------- 主区 ---------------- */
+.main{margin-left:198px;padding-top:70px;min-height:100vh}
+.page{padding:20px 28px 24px;max-width:1400px}
+.crumb{display:flex;align-items:center;gap:9px;font-size:13px;color:#7A8DA6;height:19px}
+.crumb i{font-style:normal;color:#C3CFDD}
+.crumb b{font-weight:400;color:#577392}
+.ph{display:flex;align-items:flex-start;gap:20px;margin-top:5px}
+.ph h1{margin:0;font-size:28px;line-height:1.3;font-weight:800;letter-spacing:.3px;color:#142B46}
+.ph .sub{margin-top:5px;font-size:12.5px;color:#8A9AB0}
+.pact{margin-left:auto;display:flex;gap:10px;align-items:center;padding-top:4px;flex-wrap:nowrap}
+.tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);margin-top:14px;margin-bottom:16px}
+.tab{padding:9px 0 11px;font-size:14px;color:#577392;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:#155CCE}
+.tab.on{color:#155CCE;font-weight:600;border-bottom-color:#155CCE}
+.tab em{font-style:normal;font-size:11.5px;color:#8A9AB0;margin-left:5px}
+
+/* ---------------- 基础件 ---------------- */
+.ctx{display:flex;align-items:center;gap:18px;background:var(--band);border-radius:10px;padding:0 18px;height:46px;font-size:13px;color:#142B46;margin-bottom:14px}
+.ctx .k{color:#577392}
+.ctx .sep{width:1px;height:16px;background:#CFE2FA}
+.ctx .r{margin-left:auto;color:#155CCE;font-size:13px;cursor:pointer;white-space:nowrap}
+.ctx b{font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card .ch{display:flex;align-items:center;gap:10px;padding:15px 20px 9px}
+.card .ch h3{margin:0;font-size:15px;font-weight:700;color:#142B46}
+.card .ch .cnt{margin-left:auto;font-size:12.5px;color:#8A9AB0;font-weight:400}
+.card .ch .ops{margin-left:auto;display:flex;gap:8px;align-items:center}
+.card .cb{padding:2px 20px 16px}
+.card .cb.tight{padding:0 0 8px}
+.card .cf{padding:12px 20px 16px;border-top:1px solid var(--line2);display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.row{display:flex;gap:14px}
+.col{display:flex;flex-direction:column;gap:14px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+.g11{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mt{margin-top:14px}
+.mini{font-size:11.5px;color:#8A9AB0;line-height:1.6}
+.small{font-size:12.5px;color:#577392;line-height:1.6}
+.nowrap{white-space:nowrap}
+.mono{font-family:var(--mono);font-size:11.5px;color:#6B7C90}
+.lnk{color:#155CCE;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.lnk:hover{text-decoration:underline}
+.ops a{color:#155CCE;font-size:12.5px;cursor:pointer;margin-right:12px;white-space:nowrap}
+.ops{white-space:nowrap}
+.t.c td{height:40px;padding:7px 12px}
+.t.xxs td{height:29px;padding:4px 10px;border-bottom:1px solid #F2F6FB}
+.t.xs td{height:34px;padding:6px 10px;border-bottom:1px solid #F2F6FB}
+.t.sm td{height:44px;padding:7px 12px}
+.g12.start,.g21.start{align-items:start}
+.ops a:last-child{margin-right:0}
+.ops a:hover{text-decoration:underline}
+
+/* ---------------- 按钮 ---------------- */
+.btn{height:38px;padding:0 17px;border-radius:8px;border:1px solid #D8E2F0;background:#fff;color:#33475F;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#B9CBE3;color:#142B46}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--pri-d);border-color:var(--pri-d);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:#155CCE}
+.btn.sm{height:30px;padding:0 12px;font-size:12.5px;border-radius:6px}
+.btn.xs{height:26px;padding:0 9px;font-size:12px;border-radius:5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------------- 统计卡 ---------------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpis.f5{grid-template-columns:repeat(5,1fr)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 18px 14px}
+.kpi .l{font-size:12.5px;color:#7A8DA6}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:.3px;color:#142B46;margin-top:5px;line-height:1.2}
+.kpi .v small{font-size:13px;font-weight:600;color:#8A9AB0;margin-left:3px}
+.kpi .s{font-size:11.5px;color:#8A9AB0;margin-top:3px}
+.kpi.bad .v{color:#B02A2A}
+.kpi.warn .v{color:#A2650A}
+.kpi.ok .v{color:#076D55}
+
+/* ---------------- 信息瓦片 ---------------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{background:var(--tile);border-radius:8px;padding:9px 12px 10px;min-height:54px}
+.tile .l{font-size:11.5px;color:#7A8DA6}
+.tile .v{font-size:13.5px;font-weight:600;color:#142B46;margin-top:4px;line-height:1.35}
+.tile .v .lnk{font-size:12.5px;font-weight:400}
+
+/* ---------------- 表格 ---------------- */
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.t th{background:var(--head);color:#416181;font-weight:500;font-size:12.5px;text-align:left;padding:9px 12px;white-space:nowrap}
+.t th:first-child{border-radius:6px 0 0 6px}
+.t th:last-child{border-radius:0 6px 6px 0}
+.t td{padding:8px 12px;border-bottom:1px solid var(--line2);color:#142B46;vertical-align:middle;height:50px}
+.t tr:last-child td{border-bottom:0}
+.t td.r,.t th.r{text-align:right}
+.t td.c,.t th.c{text-align:center}
+.t .two b{display:block;font-weight:600;color:#142B46;white-space:nowrap}
+.t .two span{display:block;font-family:var(--mono);font-size:11px;color:#93A3B8;margin-top:3px;white-space:nowrap}
+.t .num{font-variant-numeric:tabular-nums}
+.t tr.on td{background:#F7FAFF}
+.pager{display:flex;align-items:center;padding:9px 20px;border-top:1px solid var(--line2);font-size:12.5px;color:#8A9AB0}
+.pager .pg{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pager .pg b{width:26px;height:26px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:400;color:#577392;cursor:pointer;background:#fff}
+.pager .pg b.on{background:#155CCE;border-color:#155CCE;color:#fff}
+.pager .pg i{font-style:normal;color:#C3CFDD;padding:0 2px}
+
+/* ---------------- 徽标 ---------------- */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:12px;line-height:20px;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.info{background:var(--info-bg);color:var(--info)}
+.pill.mute{background:var(--mute-bg);color:var(--mute)}
+.pill b{font-weight:700}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
+.dot i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+.dot.ok{color:#076D55}.dot.warn{color:#A2650A}.dot.bad{color:#B02A2A}.dot.mute{color:#6B7C90}.dot.info{color:#155CCE}
+.tag{display:inline-block;padding:0 5px;margin-right:3px;border-radius:4px;background:#F1F6FE;color:#416181;font-size:11px;line-height:18px;border:1px solid #E3EDFA;white-space:nowrap}
+.tag.b{border-color:#CFE0FA;color:#155CCE;background:#F3F8FF}
+
+/* ---------------- 表单 ---------------- */
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>label{font-size:12.5px;color:#577392}
+.fld>label em{font-style:normal;color:#C0392B;margin-left:2px}
+.inp,.selbox{height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#142B46;white-space:nowrap;overflow:hidden}
+.inp.ph{color:#9AABBF}
+.selbox{position:relative;padding-right:28px}
+.selbox:after{content:"";position:absolute;right:11px;top:17px;width:6px;height:6px;border-right:1.4px solid #8A9AB0;border-bottom:1.4px solid #8A9AB0;transform:rotate(45deg)}
+.inp.nowrap{white-space:nowrap}
+.mono{font-family:var(--mono);font-size:12px}
+.ta{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font-size:12.5px;color:#577392;line-height:1.6;min-height:64px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#33475F}
+.chk i{width:15px;height:15px;border:1.4px solid #C3D2E6;border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;flex:0 0 15px}
+.chk.on i{background:#155CCE;border-color:#155CCE}
+.chk.on i:before{content:"✓"}
+.seg{display:inline-flex;background:#F1F5FB;border-radius:8px;padding:3px}
+.seg span{padding:5px 14px;border-radius:6px;font-size:12.5px;color:#577392;cursor:pointer}
+.seg span.on{background:#fff;color:#155CCE;font-weight:600;box-shadow:0 1px 2px rgba(20,43,70,.10)}
+
+/* ---------------- 图形件 ---------------- */
+.bar{height:8px;border-radius:4px;background:#EDF2F9;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;border-radius:4px;background:#155CCE}
+.bar.ok i{background:#19A97C}.bar.warn i{background:#E8A33D}.bar.bad i{background:#D9534F}
+.barrow{display:flex;align-items:center;gap:12px;padding:7px 0}
+.barrow .nm{width:88px;font-size:12.5px;color:#577392;flex:0 0 88px}
+.barrow .vl{width:36px;text-align:right;font-size:12.5px;color:#142B46;font-variant-numeric:tabular-nums;flex:0 0 36px}
+.kv{display:grid;grid-template-columns:96px 1fr;row-gap:9px;font-size:12.5px}
+.kv dt{color:#7A8DA6}
+.kv dd{margin:0;color:#142B46;line-height:1.55}
+.steps{display:flex;align-items:flex-start}
+.step{flex:1;position:relative;padding-right:8px}
+.step .no{width:22px;height:22px;border-radius:50%;background:#EDF2F9;color:#7A8DA6;font-size:11.5px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step.done .no{background:#E7F8F1;color:#076D55}
+.step.now .no{background:#155CCE;color:#fff}
+.step.fail .no{background:#FDEBEB;color:#B02A2A}
+.step .tt{margin-top:6px;font-size:12px;font-weight:600;color:#142B46;line-height:1.3}
+.step .ss{margin-top:2px;font-size:11px;color:#8A9AB0;line-height:1.4}
+.step:after{content:"";position:absolute;top:11px;left:26px;right:6px;height:2px;background:#DCE7F6}
+.step:last-child:after{display:none}
+.step.done:after{background:#BFEBDD}
+.matrix{width:100%;border-collapse:separate;border-spacing:2px;font-size:11.5px}
+.matrix th{font-weight:500;color:#7A8DA6;padding:5px 6px;text-align:center;font-size:11px}
+.matrix th:first-child{text-align:left}
+.matrix td{padding:6px 7px;text-align:center;border-radius:4px;background:#F6F9FD;color:#577392}
+.matrix td:first-child{text-align:left;background:transparent;color:#142B46;font-weight:600}
+.matrix td.ok{background:#E7F8F1;color:#076D55}
+.matrix td.warn{background:#FFF3DD;color:#885206}
+.matrix td.bad{background:#FDEBEB;color:#B02A2A}
+.matrix td.mute{background:#F1F4F8;color:#6B7C90}
+.legend{display:flex;gap:16px;font-size:11.5px;color:#7A8DA6;margin-top:8px;align-items:center}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:3px;display:block}
+
+/* ---------------- 上传 / 截图 / 提示 ---------------- */
+.drop{border:1.4px dashed #C6D8EF;border-radius:10px;background:#F9FBFF;padding:18px;display:flex;align-items:center;gap:14px}
+.drop .ic{width:38px;height:38px;border-radius:9px;background:#E9F3FF;color:#155CCE;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pane{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.pane .ph2{height:30px;background:#F5F9FE;border-bottom:1px solid var(--line2);display:flex;align-items:center;padding:0 10px;font-size:11px;color:#7A8DA6;gap:8px}
+.pane .ph2 b{font-weight:600;color:#416181;font-size:11px}
+.mock{padding:8px 10px 10px}
+.mock .mtitle{font-size:11.5px;font-weight:700;color:#142B46;margin-bottom:6px}
+.mrow{display:flex;gap:8px;font-size:9.5px;padding:4px 0;border-bottom:1px solid #F2F6FB;color:#416181;align-items:center}
+.mrow.h{color:#8A9AB0;border-bottom:1px solid #E8EFF8;font-size:9px}
+.mrow .hi{outline:1px dashed #D9534F;outline-offset:2px;border-radius:2px}
+.note{display:flex;gap:9px;font-size:12px;line-height:1.6;border-radius:8px;padding:9px 12px;background:#F3F8FF;color:#41597A;border:1px solid #E1EDFB}
+.note.w{background:#FFF9EC;border-color:#F3E3BE;color:#7A5418}
+.note.i{background:#F3F8FF;border-color:#E1EDFB;color:#41597A}
+.note b{font-weight:600;color:#142B46}
+.note.w b{color:#6B4708}
+/* 模块选择 */
+.modpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.mod.on{border-color:#BBD6FF;background:#F7FBFF}
+.mod .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#142B46}
+.mod .ds{font-size:11.5px;color:#8A9AB0;margin-top:4px;line-height:1.5}
+.mod .dep{font-size:11px;color:#7A8DA6;margin-top:5px}
+.dag{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:#577392}
+.dag b{font-weight:600;color:#142B46;background:#F3F7FD;border-radius:5px;padding:2px 8px}
+.dag i{font-style:normal;color:#B4C2D4}
+/* 关系列表 */
+.list{display:flex;flex-direction:column;gap:2px}
+.li{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:8px;cursor:pointer}
+.li:hover{background:#F7FAFF}
+.li.on{background:#EAF4FF}
+.li .nm{font-size:12.5px;font-weight:600;color:#142B46;line-height:17px}
+.li .sb{font-size:10.5px;color:#8A9AB0;line-height:14px}
+.li .ct{margin-left:auto;font-size:11.5px;color:#8A9AB0;white-space:nowrap}
+/* 小统计块 */
+.pcard{background:#F7FAFF;border:1px solid #E4EDFA;border-radius:9px;padding:10px 13px}
+.stat{background:var(--tile);border-radius:8px;padding:7px 11px}
+.stat .l{font-size:11.5px;color:#7A8DA6}
+.stat .v{font-size:14px;font-weight:700;margin-top:2px}
+.stat .s{font-size:11px;color:#8A9AB0;margin-top:2px}
+
+/* ---------------- 五态 ---------------- */
+.statebox .ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px}
+.statebox h4{margin:0 0 7px;font-size:16px;font-weight:700;text-align:center;color:#142B46}
+.statebox p{margin:0 0 16px;font-size:12.5px;color:#7A8DA6;line-height:1.75;text-align:center}
+.statebox .act{display:flex;gap:8px;justify-content:center}
+.sk{height:14px;border-radius:4px;background:linear-gradient(90deg,#EEF3FA 25%,#F7FAFE 37%,#EEF3FA 63%);background-size:400% 100%;animation:sk 1.4s ease infinite;margin-bottom:10px}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.center-state{padding:64px 20px;min-height:400px;display:flex;flex-direction:column;justify-content:center}
+
+/* ---------------- 演示控制（截图时隐藏） ---------------- */
+.demo{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgba(20,43,70,.92);color:#fff;border-radius:10px;padding:7px 10px;font-size:11.5px;z-index:60;box-shadow:0 6px 18px rgba(20,43,70,.25)}
+.demo span{opacity:.7}
+.demo button{background:transparent;border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:6px;font-size:11.5px;padding:3px 8px;cursor:pointer}
+.demo button.on{background:#fff;color:#142B46;border-color:#fff;font-weight:600}
+body.shot .demo{display:none}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:rgba(20,43,70,.92);color:#fff;font-size:12.5px;padding:9px 16px;border-radius:8px;z-index:80;box-shadow:0 6px 18px rgba(20,43,70,.25);opacity:0;transition:opacity .18s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* ---------------- 抽屉 / 弹层 ---------------- */
+.modal{position:fixed;inset:0;background:rgba(10,25,45,.42);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.on{display:flex}
+.dlg{width:760px;max-width:93vw;max-height:86vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(10,30,60,.28)}
+.dlg .dh{display:flex;align-items:center;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dlg .dh h3{margin:0;font-size:15px;color:var(--tx)}
+.dlg .dh .x{margin-left:auto;cursor:pointer;color:#8A9AB0;font-size:20px;line-height:1}
+.dlg .db{padding:16px 20px}
+.dlg .df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:#fff}
+.frm{display:grid;grid-template-columns:104px 1fr;gap:10px 12px;align-items:start;font-size:12.5px}
+.frm label{color:#577392;padding-top:6px}
+.frm .in{border:1px solid var(--line);border-radius:7px;padding:6px 9px;color:var(--tx);background:#fff;min-height:30px}
+.frm .in.sel{background:#F6F9FE}
+.dnote{margin-top:12px;font-size:12px;color:#577392;background:#F4F8FE;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2.6l3.4 3.3L12 9.2 8.6 5.9 12 2.6z" fill="#fff" opacity=".98"/>
+      <path d="M12 9.1l3.4 3.3L12 15.7 8.6 12.4 12 9.1z" fill="#fff" opacity=".72"/>
+      <path d="M12 15.6l3.4 3.3L12 22.2l-3.4-3.3 3.4-3.3z" fill="#fff" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="brand">智能测试工具</div>
+  <div class="tb-right">
+    <div class="avatar-chip"><div class="avatar">陈</div><div class="avatar-name">陈可</div><div class="caret"></div></div>
+  </div>
+</div>
+<div class="side" id="nav"></div>
+<div class="main"><div class="page" id="page"></div></div>
+<div class="demo" id="demo">
+  <span>五态</span>
+  <button data-st="normal" class="on">正常</button>
+  <button data-st="empty">空</button>
+  <button data-st="loading">加载</button>
+  <button data-st="error">失败</button>
+  <button data-st="noperm">无权限</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="dlg">
+    <div class="dh"><h3 id="mt"></h3><span class="x" data-close>\u00d7</span></div>
+    <div class="db" id="mb"></div>
+    <div class="df"><button class="btn" data-close>取消</button><button class="btn pri" data-close>保存</button></div>
+  </div>
+</div>
+<script>
+/* ================= 图标 ================= */
+const I = {
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
+  monitor:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  clip:'<path d="M9 4h6M8 4h-1a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2h-1"/><path d="M8 11h8M8 15h5"/>',
+  flask:'<path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 001.7 3h11a2 2 0 001.7-3L14 9.2V3"/><path d="M7.5 14h9"/>',
+  share:'<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+  box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  book:'<path d="M4 4.8A1.8 1.8 0 015.8 3H19v18H5.8A1.8 1.8 0 004 19.2V4.8z"/><path d="M4 17.2A1.8 1.8 0 015.8 19H19"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+  cpu:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2.5v4M15 2.5v4M9 17.5v4M15 17.5v4M2.5 9h4M2.5 15h4M17.5 9h4M17.5 15h4"/>',
+  puzzle:'<path d="M10 3.5a2 2 0 114 0V5h3a1.5 1.5 0 011.5 1.5V10h-1.5a2 2 0 100 4H19v3.5A1.5 1.5 0 0117.5 19H14v-1.5a2 2 0 10-4 0V19H6.5A1.5 1.5 0 015 17.5V14H6.5a2 2 0 100-4H5V6.5A1.5 1.5 0 016.5 5H10V3.5z"/>',
+  hex:'<path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6z"/><path d="M12 8.2l4 2.3v4.6l-4 2.3-4-2.3v-4.6l4-2.3z"/>',
+  shield:'<path d="M12 3l7.5 3v5.4c0 4.4-3 8.3-7.5 9.6-4.5-1.3-7.5-5.2-7.5-9.6V6L12 3z"/><path d="M9 12l2.2 2.2L15.4 10"/>',
+  act:'<path d="M3 12h4l2.5-7 5 14L17 12h4"/>',
+  link:'<path d="M9.5 14.5l5-5"/><path d="M8 11l-1.6 1.6a3.6 3.6 0 005 5L13 16"/><path d="M16 13l1.6-1.6a3.6 3.6 0 00-5-5L11 8"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+  play:'<path d="M7 4.8v14.4L19 12 7 4.8z"/>',
+  upload:'<path d="M12 16V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V15"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  down:'<path d="M12 4v12M7.5 11.5L12 16l4.5-4.5"/><path d="M4 20h16"/>',
+  refresh:'<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>',
+  lock:'<rect x="4.5" y="10" width="15" height="10.5" rx="2"/><path d="M8 10V7.5a4 4 0 118 0V10"/>',
+  alert:'<path d="M12 3.5L21.5 20h-19L12 3.5z"/><path d="M12 9.5v4.5M12 17.2v.2"/>',
+  empty:'<path d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2.5h7A1.5 1.5 0 0120 10v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18V7.5z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  file:'<path d="M6 3h7l5 5v13H6V3z"/><path d="M13 3v5h5"/>',
+  check:'<path d="M4.5 12.5l5 5 10-11"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  dots:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'
+};
+function ico(n, s = 16, sw = 1.6) {
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[n] || ''}</svg>`;
+}
+</script>
+<script>
+/* ================= 应用壳 ================= */
+const NAV = [
+  {g:'工作空间'},
+  {n:'工作台', i:'grid'},
+  {n:'系统管理', i:'monitor'},
+  {n:'任务中心', i:'clip'},
+  {n:'专业测试', i:'flask', on:true},
+  {n:'影响与覆盖', i:'share'},
+  {n:'测试资产', i:'box'},
+  {n:'测试知识', i:'book'},
+  {g:'管理与运维'},
+  {n:'模型管理', i:'layers'},
+  {n:'智能体管理', i:'cpu'},
+  {n:'Skills 管理', i:'puzzle'},
+  {n:'沙箱管理', i:'hex'},
+  {n:'权限管理', i:'shield'},
+  {n:'运行监控', i:'act'},
+  {n:'外部集成', i:'link'}
+];
+const TABS = ['总览','任务与编排','部署风险分析','浏览器比对','数据比对','性能比对','报告与准出'];
+
+function renderNav(){
+  document.getElementById('nav').innerHTML = NAV.map(x => x.g
+    ? `<div class="navgrp">${x.g}</div>`
+    : `<div class="navitem ${x.on ? 'on' : ''}">${ico(x.i)}<span>${x.n}</span></div>`
+  ).join('');
+}
+
+/* ================= 组件 ================= */
+const P = (t, k) => `<span class="pill ${k}">${t}</span>`;
+const D = (t, k) => `<span class="dot ${k}"><i></i>${t}</span>`;
+const T = (t, k = '') => `<span class="tag ${k}">${t}</span>`;
+const L = t => `<a class="lnk">${t}</a>`;
+const OPS = (...a) => `<span class="ops">${a.map(x => `<a>${x}</a>`).join('')}</span>`;
+const TWO = (a, b) => `<div class="two"><b>${a}</b>${b ? `<span>${b}</span>` : ''}</div>`;
+const MONO = t => `<span class="mono">${t}</span>`;
+
+function ctx(parts, right){
+  const html = parts.map(p => typeof p === 'string' ? p : `<span><span class="k">${p.k}</span>${p.k ? '　' : ''}<b>${p.v}</b></span>`).join('<span class="sep"></span>');
+  return `<div class="ctx">${html}${right ? `<span class="r">${right}</span>` : ''}</div>`;
+}
+function kpis(items){
+  return `<div class="kpis ${items.length === 5 ? 'f5' : ''}">${items.map(k =>
+    `<div class="kpi ${k.cls || ''}"><div class="l">${k.l}</div><div class="v">${k.v}${k.u ? `<small>${k.u}</small>` : ''}</div>${k.s ? `<div class="s">${k.s}</div>` : ''}</div>`
+  ).join('')}</div>`;
+}
+function tiles(items){
+  return `<div class="tiles">${items.map(t => `<div class="tile"><div class="l">${t.l}</div><div class="v">${t.v}</div></div>`).join('')}</div>`;
+}
+function card(title, cnt, body, opts){
+  opts = opts || {};
+  const head = opts.nohead ? '' : `<div class="ch"><h3>${title}</h3>${cnt ? `<span class="cnt">${cnt}</span>` : ''}${opts.ops ? `<div class="ops">${opts.ops}</div>` : ''}</div>`;
+  return `<div class="card" ${opts.style ? `style="${opts.style}"` : ''}>${head}${opts.tight ? `<div class="cb tight">${body}</div>` : `<div class="cb">${body}</div>`}${opts.pager || ''}${opts.foot ? `<div class="cf">${opts.foot}</div>` : ''}</div>`;
+}
+function pg(text, n){
+  return `<div class="pager">${text}<div class="pg"><b>‹</b>${[1, 2, 3].map(x => `<b class="${x === (n || 1) ? 'on' : ''}">${x}</b>`).join('')}<b>›</b><i>4 条 / 页</i></div></div>`;
+}
+function table(cols, rows, opts){
+  opts = opts || {};
+  const th = cols.map(c => `<th class="${c.cls || ''}"${c.w ? ` style="width:${c.w}"` : ''}>${c.t || c}</th>`).join('');
+  const tr = rows.map((r, i) => `<tr class="${opts.sel === i ? 'on' : ''}">${r.map(c => `<td class="${(c && c.cls) || ''}">${c && c.html !== undefined ? c.html : c}</td>`).join('')}</tr>`).join('');
+  return `<table class="t ${opts.cls || ''}"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`;
+}
+function pager(text, page){
+  return `<div class="pager">${text}<div class="pg"><b>‹</b>${[1, 2, 3].map(n => `<b class="${n === (page || 1) ? 'on' : ''}">${n}</b>`).join('')}<b>›</b><i>4 条 / 页</i></div></div>`;
+}
+function barrow(name, val, kind, max){
+  return `<div class="barrow"><div class="nm">${name}</div><div class="bar ${kind || ''}"><i style="width:${Math.min(100, val / (max || 100) * 100)}%"></i></div><div class="vl">${val}</div></div>`;
+}
+function note(text, kind){
+  return `<div class="note ${kind || 'i'}">${ico(kind === 'w' ? 'alert' : 'check', 14)}<div>${text}</div></div>`;
+}
+
+/* ================= 五态 ================= */
+const STATE_CFG = {
+  loading: {ic:'clock', bg:'#E9F3FF', fg:'#155CCE', t:'正在加载'},
+  empty: {ic:'empty', bg:'#F1F4F8', fg:'#8A9AB0', t:'暂无数据'},
+  error: {ic:'alert', bg:'#FDEBEB', fg:'#B02A2A', t:'加载失败'},
+  noperm: {ic:'lock', bg:'#FFF3DD', fg:'#885206', t:'无权查看'}
+};
+function stateBlock(kind, name){
+  if (kind === 'loading') {
+    return `<div class="card"><div class="cb" style="padding:22px 20px 26px">
+      <div class="sk" style="width:38%"></div><div class="sk" style="width:100%;height:38px"></div>
+      <div class="sk" style="width:100%;height:38px"></div><div class="sk" style="width:92%;height:38px"></div>
+      <div class="sk" style="width:70%;height:38px"></div>
+      <div class="mini" style="margin-top:4px">正在读取${name}，预计 3 秒内完成；可切换到其他任务，稍后回到本页。</div>
+    </div></div>`;
+  }
+  const c = STATE_CFG[kind] || STATE_CFG.empty;
+  const body = {
+    empty: `<h4>该版本还没有${name}记录</h4><p>示例调度系统 V2.4.2 尚未创建兼容性测试任务。创建后按「部署 → 浏览器 / 数据 → 性能」顺序展开执行。</p><div class="act"><button class="btn sm">查看历史版本</button><button class="btn pri sm">新建兼容测试任务</button></div>`,
+    error: `<h4>${name}加载失败</h4><p>请求编号 REQ-20261117-4471 · 错误码 <span class="mono">CMP-5031</span><br>比对服务暂不可用，已保留上次成功结果（11-16 18:02），当前显示为只读快照。</p><div class="act"><button class="btn sm">查看上次结果</button><button class="btn pri sm">重试</button></div>`,
+    noperm: `<h4>无权查看该任务</h4><p>当前角色为「测试人员」，该任务属于财务共享平台项目组。可申请加入项目组，或联系管理员开通“兼容性测试”数据权限。</p><div class="act"><button class="btn sm">返回任务列表</button><button class="btn pri sm">申请权限</button></div>`
+  }[kind];
+  return `<div class="card"><div class="cb center-state statebox"><div class="ic" style="background:${c.bg};color:${c.fg}">${ico(c.ic, 22)}</div>${body}</div></div>`;
+}
+
+/* ================= 页面注册 ================= */
+const SCREENS = {};
+
+/* ---------------------------------------------------------------
+   V6-08 页面遍历脚本
+   --------------------------------------------------------------- */
+SCREENS.v408 = {
+  tab: '浏览器比对', title: '页面遍历脚本', name: '页面遍历脚本',
+  act: `<button class="btn" data-drawer="script-bind">关键区绑定</button><button class="btn" data-drawer="script-lib">脚本库</button><button class="btn">按访问地址生成</button><button class="btn pri">${ico('upload', 14)}导入脚本</button>`,
+  ctx: ctx([
+    {k: '脚本', v: 'marketing-e2e-v3.2.1（46 个用例）'},
+    {k: '页面范围', v: '由脚本声明的页面与路由决定'},
+    {k: '采集模板', v: '视口与 DPR 矩阵、采集项、比对阈值取平台默认'}
+  ], '查看脚本库'),
+  body: () => `<div class="g21">
+    <div class="col">
+      ${card('导入与绑定', '脚本即比对范围', `
+        <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:12px">
+          <div class="fld"><label>脚本来源<em>*</em></label><div class="selbox">已有自动化脚本</div></div>
+          <div class="fld"><label>脚本文件<em>*</em></label><div class="inp">marketing-e2e-v3.2.1.zip</div></div>
+          <div class="fld"><label>绑定方式</label><div class="selbox">按 data-testid 绑定</div></div>
+        </div>
+        <div class="note" style="margin-top:11px">${ico('check', 14)}<div>46 个用例已解析，页面标识与路由一一绑定；无脚本时可按已填访问地址生成遍历脚本，生成后需人工确认页面清单与关键区标记。</div></div>`)}
+      ${card('脚本覆盖页面', '46 个页面 · 当前显示 3 条', table([
+        {t: '页面', w: '30%'}, {t: '路由', w: '22%'}, {t: '关键区', w: '18%'}, {t: '最近执行', w: '16%'}, {t: '状态', w: '14%'}
+      ], [
+        [TWO('P-ORDER-LIST 订单列表', 'P-ORDER-LIST'), '/order/list', '金额、操作列', '第 2 轮 20:12', P('有差异', 'warn')],
+        [TWO('P-CONTRACT-PRINT 合同打印', 'P-CONTRACT-PRINT'), '/contract/print', '签章位、合计', '第 2 轮 20:16', P('阻断', 'bad')],
+        [TWO('P-REPORT-QUERY 报表查询', 'P-REPORT-QUERY'), '/report/query', '表头、分页', '第 2 轮 20:18', P('通过', 'ok')]
+      ], {sel: 0}), {tight: true, pager: pg('第 1—3 条，共 46 个页面', 1)})}
+    </div>
+    <div class="col">
+      ${card('采集模板', '平台默认 · 不在任务内配置', `
+        <div class="kv" style="grid-template-columns:70px 1fr;row-gap:7px">
+          <dt>视口</dt><dd>1920 × 1080 @ 100% · DPR 1</dd>
+          <dt>采集项</dt><dd>整页截图 · 组件截图 · DOM 快照 · HAR</dd>
+          <dt>稳定化</dt><dd>等字体就绪 · 冻结动画 · 钉住时间与随机数 · 遮罩 [data-dynamic]</dd>
+          <dt>比对阈值</dt><dd>TPL-VIS-V1（像素 ≤0.1%、SSIM ≥0.98、ΔE ≤2.0、位移 ≤2px）</dd>
+          <dt>关键区</dt><dd>业务方确认的金额、单号、按钮、表头、签章位</dd>
+        </div>
+        <div class="mini" style="margin-top:10px">要改矩阵或阈值请改平台模板；改完所有任务需重采基线。</div>`)}
+      ${card('最近一次执行', '第 2 轮', `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="stat"><div class="l">采集页面</div><div class="v">46 / 46</div></div>
+          <div class="stat"><div class="l">有差异</div><div class="v" style="color:#A2650A">8</div></div>
+          <div class="stat"><div class="l">差异总数</div><div class="v">31</div></div>
+          <div class="stat"><div class="l">阻断</div><div class="v" style="color:#B02A2A">1</div></div>
+        </div>
+        <div style="margin-top:10px">${L('打开截图比对工作台 →')}</div>`)}
+    </div>
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-09 截图比对工作台
+   --------------------------------------------------------------- */
+SCREENS.v409 = {
+  tab: '浏览器比对', title: '截图比对工作台', name: '比对结果',
+  act: `<button class="btn" data-drawer="capture-start">发起采集</button><button class="btn" data-drawer="baseline-edit">页面基线</button><button class="btn" data-drawer="mark-incomparable">标记不可比</button><button class="btn pri">${ico('file', 13)}转问题单</button>`,
+  ctx: ctx([
+    {k: '页面', v: 'P-ORDER-LIST 订单列表 · 第 12 / 46 页'},
+    {k: '采集', v: '第 2 轮 20:12'},
+    {k: '差异率', v: '0.42%（阈值 0.1%）'},
+    {k: 'SSIM', v: '0.973'},
+    {k: 'ΔE', v: '2.1'}
+  ], '采集参数与证据包'),
+  body: () => `<div class="g11">
+    ${`<div class="pane"><div class="ph2"><b>基线</b>Windows Server 2022 · Chrome 119 · 1920×1080</div>
+      <div class="mock">
+        <div class="mtitle">订单列表</div>
+        <div class="mrow h"><span style="flex:1.2">订单号</span><span style="flex:1">客户</span><span style="flex:.9">金额</span><span style="flex:.7">状态</span><span style="flex:.6">操作</span></div>
+        <div class="mrow"><span style="flex:1.2">SO20261117001</span><span style="flex:1">客服中心</span><span style="flex:.9">128,400.00</span><span style="flex:.7">已审核</span><span style="flex:.6;color:#155CCE">查看</span></div>
+        <div class="mrow"><span style="flex:1.2">SO20261117002</span><span style="flex:1">广州供电局</span><span style="flex:.9">86,200.00</span><span style="flex:.7">待审核</span><span style="flex:.6;color:#155CCE">查看</span></div>
+        <div class="mrow"><span style="flex:1.2">SO20261117003</span><span style="flex:1">东莞供电局</span><span style="flex:.9">42,800.00</span><span style="flex:.7">已审核</span><span style="flex:.6;color:#155CCE">查看</span></div>
+        <div class="mrow" style="border-bottom:0"><span style="flex:1.2">SO20261117004</span><span style="flex:1">佛山供电局</span><span style="flex:.9">67,150.00</span><span style="flex:.7">已完成</span><span style="flex:.6;color:#155CCE">查看</span></div>
+      </div></div>`}
+    ${`<div class="pane"><div class="ph2"><b>目标</b>麒麟 V10 SP3 · 奇安信 132 · 1920×1080</div>
+      <div class="mock">
+        <div class="mtitle">订单列表</div>
+        <div class="mrow h"><span style="flex:1.2">订单号</span><span style="flex:1">客户</span><span style="flex:.9">金额</span><span style="flex:.7">状态</span><span style="flex:.6">操作</span></div>
+        <div class="mrow"><span style="flex:1.2">SO20261117001</span><span style="flex:1">客服中心</span><span style="flex:.9">128,400.00</span><span style="flex:.7">已审核</span><span style="flex:.6;color:#155CCE">查看</span></div>
+        <div class="mrow"><span style="flex:1.2">SO20261117002</span><span style="flex:1">广州供电局</span><span style="flex:.9">86,200.00</span><span style="flex:.7">待审核</span><span style="flex:.6;color:#155CCE">查看</span></div>
+        <div class="mrow"><span style="flex:1.2">SO20261117003</span><span style="flex:1">东莞供电局</span><span style="flex:.9">42,800.00</span><span style="flex:.7">已审核</span><span style="flex:.6;color:#155CCE;outline:1px dashed #D9534F;outline-offset:2px">查看</span></div>
+        <div class="mrow" style="border-bottom:0"><span style="flex:1.2">SO20261117004</span><span style="flex:1">佛山供电局</span><span style="flex:.9">67,150.00</span><span style="flex:.7">已完成</span><span style="flex:.6;color:#155CCE;outline:1px dashed #D9534F;outline-offset:2px">查看</span></div>
+        <div class="mini" style="color:#B02A2A;margin-top:6px">← 操作列被挤出容器，出现横向滚动（14px）</div>
+      </div></div>`}
+  </div>
+  <div class="g21 mt">
+    ${card('Agent 分析与定位', '置信度 0.86', `<dl class="kv" style="grid-template-columns:70px 1fr;row-gap:6px">
+      <dt>差异区域</dt><dd>右下角 1 处，占 0.42%；另 4 处低于阈值</dd>
+      <dt>关联 DOM</dt><dd><span class="mono">#orderTable td:last-child</span>，<span class="mono">scrollWidth − clientWidth = 14px</span></dd>
+      <dt>判定等级</dt><dd>${P('严重', 'warn')} 关键区：操作列</dd>
+      <dt>归因</dt><dd>字体度量差异（雅黑 1.32 → Noto 1.48）导致内容变宽，表格未约束容器</dd>
+      <dt>修复建议</dt><dd>表格改 <span class="mono">table-layout:fixed</span> + 单元格 <span class="mono">ellipsis</span></dd>
+    </dl>`)}
+    ${card('差异度量', '可下钻到元素', table([
+      {t: '元素', w: '26%'}, {t: '度量', w: '22%'}, {t: '基线', w: '16%'}, {t: '目标', w: '16%'}, {t: '判定', w: '20%'}
+    ], [
+      ['<b>#orderTable</b>', '滚动宽度差', '0', '14px', P('严重', 'warn')],
+      ['<b>.filter-label</b>', 'offsetHeight', '32px', '52px', P('严重', 'warn')],
+      ['<b>.amount</b>', '右边界位移', '1208px', '1206px', P('提示', 'mute')],
+      ['<b>.badge</b>', 'ΔE2000', '—', '1.2', P('驳回', 'ok')]
+    ], {cls: 'xs'}), {tight: true})}
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-10 浏览器比对报告
+   --------------------------------------------------------------- */
+SCREENS.v410 = {
+  tab: '浏览器比对', title: '浏览器比对报告', name: '报告',
+  act: `<button class="btn">下载证据包</button><button class="btn">下载报告</button><button class="btn" data-drawer="diff-review">复核差异结论</button><button class="btn pri">${ico('down', 13)}发布 v3</button>`,
+  ctx: ctx([
+    {k: '任务', v: 'CMP-2026-0012 · 第 2 轮'},
+    {k: '报告版本', v: 'v2 · 已发布 11-17 20:40'},
+    {k: '适用范围', v: '麒麟 V10 SP3 / 奇安信 132 / 1920×1080@100% / Noto CJK 1.004'}
+  ], '查看历史版本'),
+  body: () => kpis([
+    {l: '覆盖页面', v: 46, s: '按脚本声明范围'},
+    {l: '有差异页面', v: 8, s: '占 17.4%', cls: 'warn'},
+    {l: '阻断差异', v: 1, s: '合同打印分页', cls: 'bad'},
+    {l: '差异总数', v: 31, s: '较上轮 −12'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('页面差异清单', '8 个有差异页面 · 共 31 处', table([
+        {t: '页面', w: '24%'}, {t: '差异', w: '7%'}, {t: '最大差异率', w: '11%'}, {t: '根因', w: '18%'}, {t: '状态', w: '15%'}, {t: '操作', w: '25%'}
+      ], [
+        [TWO('P-ORDER-LIST 订单列表', '关键区：操作列'), '5', '0.42%', '字体度量 + 未约束容器', P('待复核', 'warn'), `<span class="ops"><a data-drawer="diff-review">确认</a><a data-drawer="diff-review">驳回</a></span>`],
+        [TWO('P-CONTRACT-PRINT 合同打印', '关键区：签章位'), '4', '1.86%', '字体导致分页点前移', P('待复核', 'warn'), `<span class="ops"><a data-drawer="diff-review">确认</a><a data-drawer="diff-review">驳回</a></span>`],
+        [TWO('P-REPORT-QUERY 报表查询', '关键区：表头'), '3', '0.21%', '滚动条宽度差 5px', P('已确认 · 阻断', 'bad'), `<span class="ops"><a data-drawer="diff-review">定级</a><a data-drawer="diff-review">转问题单</a></span>`],
+        [TWO('P-CUST-DETAIL 客户详情', '装饰区'), '2', '0.08%', '徽标色差 ΔE 1.2', P('已驳回', 'ok'), `<span class="ops"><a data-drawer="diff-review">撤销复核</a></span>`]
+      ], {sel: 0}), {tight: true, pager: pg('第 1—4 条，共 8 个页面', 1)})}
+      <div class="card"><div class="cb" style="padding:12px 20px;display:flex;align-items:center;gap:18px">
+        <span class="mini" style="flex:0 0 auto">差异按根因</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px">字体度量 <b>18</b></span>
+        <div class="bar warn" style="width:90px"><i style="width:58%"></i></div>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px">内核 API <b>7</b></span>
+        <div class="bar bad" style="width:70px"><i style="width:23%"></i></div>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px">布局 <b>4</b></span>
+        <div class="bar" style="width:50px"><i style="width:13%"></i></div>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px">编码 <b>2</b></span>
+      </div></div>
+    </div>
+    <div class="col">
+      ${card('修复进度', '第 2 轮', `<table class="t c xs"><thead><tr><th style="width:30%">状态</th><th>数量</th><th>占比</th><th style="width:40%">说明</th></tr></thead><tbody>
+        <tr><td>待整改</td><td>3</td><td>30%</td><td class="mini">含 1 项阻断</td></tr>
+        <tr><td>整改中</td><td>2</td><td>20%</td><td class="mini">合同打印已提修复</td></tr>
+        <tr><td>已修复</td><td>4</td><td>40%</td><td class="mini">第 2 轮复测通过</td></tr>
+        <tr><td>驳回</td><td>1</td><td>10%</td><td class="mini">非缺陷，下轮可回看</td></tr>
+        <tr><td>超期</td><td>1</td><td>—</td><td class="mini">报表查询超 7 天</td></tr>
+      </tbody></table>`)}
+      ${card('报告内容', 'Agent 按页面汇总', `
+        <div class="mini" style="line-height:1.7">差异清单 · 根因 · 修复建议 · 证据三联图（基线 / 目标 / 掩码）；P-EXPORT 两侧采集失败，计「不可比」，不计通过也不计缺陷。</div>
+        <div style="margin-top:9px;display:flex;gap:8px;align-items:center"><button class="btn sm">看证据三联图</button>${L('返回比对工作台')}</div>`)}
+    </div>
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-11 数据接入与比对配置
+   --------------------------------------------------------------- */
+SCREENS.v411 = {
+  tab: '数据比对', title: '数据接入与比对配置', name: '数据接入',
+  act: `<button class="btn" data-drawer="field-map">字段映射</button><button class="btn" data-drawer="api-sample">接口采样</button><button class="btn" data-drawer="data-status">比对状态</button><button class="btn pri">${ico('play', 13)}开始比对</button>`,
+  ctx: ctx([
+    {k: '任务', v: 'CMP-2026-0012 · 第 2 轮'},
+    {k: '接入方式', v: '表级 / 接口级 / 追踪级三层分别启用，结论互不替代'},
+    {k: '追踪级前置', v: 'APM 工具 就绪 2 / 3'}
+  ], '查看 APM 工具检测'),
+  body: () => `<div class="g3">
+    ${card('① 表级：数据库表接入', '全量 + 结构 + 乱码', `<table class="t c xs"><thead><tr><th style="width:42%">表</th><th>主键</th><th>状态</th></tr></thead><tbody>
+      <tr><td>TB-ORDER</td><td>ORDER_ID</td><td>${P('已接入', 'ok')}</td></tr>
+      <tr><td>TB-CUST</td><td>CUST_ID</td><td>${P('已接入', 'ok')}</td></tr>
+      <tr><td>TB-SETTLE</td><td>SETTLE_ID</td><td>${P('字段未映射', 'bad')}</td></tr>
+    </tbody></table>
+    <div class="mini" style="margin-top:9px">12.8 万行 · 按主键分片比对；TB-SETTLE 未纳入，报告标「该表未覆盖」。</div>`)}
+    ${card('② 接口级：保存接口数据', '执行时按 trace 抓取', `
+      <div class="mini" style="line-height:1.8">浏览器执行时同步抓取请求与响应，落档后两侧按 trace 配对，不是事后补采。</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <div class="stat"><div class="l">已抓取</div><div class="v">1,284</div></div>
+        <div class="stat"><div class="l">覆盖用例</div><div class="v">8</div></div>
+      </div>
+      <div class="mini" style="margin-top:9px">含 header charset、状态码、耗时、trace 标识。</div>
+      <div style="margin-top:8px">${L('查看抓取清单')}</div>`)}
+    ${card('③ 追踪级：数据库查询追踪', '需 APM 工具就绪', `
+      <div class="mini" style="line-height:1.8">对指定用例开启 SQL 追踪，采集语句序列、绑定参数、影响行数与执行计划。</div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12.5px">node-01 ${P('就绪', 'ok')} <span class="mini">2.3.1</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12.5px">node-02 ${P('就绪', 'ok')} <span class="mini">2.3.1</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12.5px">node-03 ${P('未安装', 'bad')} <span class="mini">该节点标未覆盖</span></div>
+      </div>
+      <div style="margin-top:9px">${L('按就绪节点开启')}</div>`)}
+  </div>
+  <div class="mt">${card('三层覆盖情况', '结论互不替代', table([
+    {t: '层', w: '8%'}, {t: '取什么数据', w: '26%'}, {t: '比对方式', w: '28%'}, {t: '本次覆盖', w: '18%'}, {t: '说明', w: '20%'}
+  ], [
+    ['<b>表级</b>', '两侧库同名表', '按主键全量逐行 + 结构 + 乱码', '3 张表 / 12.8 万行', 'TB-SETTLE 字段未映射'],
+    ['<b>接口级</b>', '浏览器执行时保存的请求与响应', '按 trace 配对响应体 + 乱码', '1,284 条 / 8 个用例', '覆盖订单查询与提交'],
+    ['<b>追踪级</b>', 'APM 工具抓到的 SQL 序列', '语句序列 + 参数 + 影响行数', 'node-03 未就绪', '标「未覆盖」，不默认通过']
+  ], {cls: 'sm'}), {tight: true})}</div>`
+};
+
+SCREENS.v404 = {
+  tab: '部署风险分析', title: '制品上传与扫描', name: '制品扫描',
+  act: `<button class="btn" data-drawer="batch-query">切换批次</button><button class="btn" data-drawer="artifact-replace">替换 / 作废制品</button><button class="btn">${ico('file', 14)}扫描记录</button><button class="btn pri">${ico('upload', 14)}上传并扫描</button>`,
+  ctx: ctx([
+    {k: '规则库版本', v: 'RISK-LIB v37（2026-11）'},
+    {k: '扫描批次', v: 'SCN-2026-0031'},
+    {k: '触发方式', v: '上传即入扫描队列，不配置扫描范围'}
+  ], '查看规则库'),
+  body: () => `<div class="g21">
+    <div class="col">
+      ${card('上传制品', '支持分批上传', `
+        <div class="drop">
+          <div class="ic">${ico('upload', 18)}</div>
+          <div><div style="font-size:13px;font-weight:600">拖入或选择制品文件</div><div class="mini" style="margin-top:3px">war / jar / 容器镜像 / 安装包；同一制品重复上传按版本号覆盖，保留历史校验值</div></div>
+          <div style="margin-left:auto"><button class="btn sm">浏览文件</button></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px">
+          <div class="fld"><label>制品类型</label><div class="selbox">容器镜像</div></div>
+          <div class="fld"><label>版本号</label><div class="inp">3.2.1</div></div>
+          <div class="fld"><label>上传说明</label><div class="inp ph">选填</div></div>
+        </div>`)}
+      ${card('已上传制品', '3 个', table([
+        {t: '制品', w: '30%'}, {t: '形态', w: '14%'}, {t: '版本', w: '10%'}, {t: '上传时间', w: '12%'}, {t: '扫描状态', w: '14%'}, {t: '操作', w: '20%'}
+      ], [
+        [TWO('marketing-web.war', 'sha256 8f2c…a41'), 'war', '3.2.1', '<span class="nowrap">20:02</span>', P('完成', 'ok'), OPS('看结果', '重扫')],
+        [TWO('report-engine-5.2.1.zip', 'sha256 c19d…7be'), '独立服务', '5.2.1', '<span class="nowrap">20:03</span>', P('完成', 'ok'), OPS('看结果')],
+        [TWO('marketing-web:3.2.1', 'sha256 44af…02c'), '容器镜像', '3.2.1', '<span class="nowrap">20:04</span>', P('扫描中', 'info'), OPS('查看')]
+      ], {sel: 2}), {tight: true})}
+    </div>
+    <div class="col">
+      ${card('扫描队列', '自动触发', `
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div><div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><b>marketing-web.war</b><span class="mini">20:02 入队</span>${P('100%', 'ok')}</div><div class="bar ok" style="margin-top:6px"><i style="width:100%"></i></div></div>
+          <div><div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><b>report-engine-5.2.1.zip</b><span class="mini">20:03 入队</span>${P('100%', 'ok')}</div><div class="bar ok" style="margin-top:6px"><i style="width:100%"></i></div></div>
+          <div><div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><b>marketing-web:3.2.1</b><span class="mini">20:04 入队</span>${P('46%', 'info')}</div><div class="bar" style="margin-top:6px"><i style="width:46%"></i></div><div class="mini" style="margin-top:5px">正在解析镜像层与 native 依赖</div></div>
+        </div>
+        <div class="mini" style="margin-top:10px">扫描失败可在批次内重扫，不覆盖上次结果。</div>`)}
+      ${card('扫描规则集', '随批次冻结', `<table class="t c xs">
+        <thead><tr><th style="width:62%">规则集</th><th>条数</th><th>状态</th></tr></thead><tbody>
+          <tr><td>技术栈与版本识别</td><td>186</td><td>${P('启用', 'ok')}</td></tr>
+          <tr><td>依赖与传递依赖</td><td>212</td><td>${P('启用', 'ok')}</td></tr>
+          <tr><td>原生库与架构</td><td>34</td><td>${P('启用', 'ok')}</td></tr>
+          <tr><td>平台私有 API</td><td>56</td><td>${P('启用', 'ok')}</td></tr>
+          <tr><td>SQL 方言与存储过程</td><td>148</td><td>${P('启用', 'ok')}</td></tr>
+        </tbody></table>`)}
+    </div>
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-05 扫描结果
+   --------------------------------------------------------------- */
+SCREENS.v405 = {
+  tab: '部署风险分析', title: '扫描结果', name: '扫描结果',
+  act: `<button class="btn" data-drawer="fact-fix">修正事实</button><button class="btn">导出事实清单</button><button class="btn pri">${ico('share', 14)}生成风险清单</button>`,
+  ctx: ctx([
+    {k: '扫描批次', v: 'SCN-2026-0031 · 示例调度系统 V2.4.2'},
+    {k: '事实版本', v: 'FACT-0031 · 214 组件'},
+    {k: '判定', v: '未开始（风险清单由规则库生成）'}
+  ], '切换批次'),
+  body: () => kpis([
+    {l: '第三方组件', v: 214, s: '其中 9 个原生依赖'},
+    {l: '制品', v: 3, s: '2 个可部署形态 + 1 镜像'},
+    {l: '中间件', v: 6, s: '含 5 个子类'},
+    {l: '原生依赖', v: 9, s: '需核对目标架构', cls: 'warn'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('组件清单', '共 214 条 · 当前显示 5 条', table([
+        {t: '组件', w: '24%'}, {t: '版本', w: '10%'}, {t: '所属制品', w: '21%'}, {t: '类型', w: '13%'}, {t: '打包形态', w: '14%'}, {t: '风险命中', w: '18%'}
+      ], [
+        [TWO('报表引擎 native 库', 'report-engine-core'), '5.2.1', 'report-engine-5.2.1', 'native（.so）', '未 relocate · x86_64', P('仅 x86_64 介质', 'bad')],
+        [TWO('ActiveX 打印控件', 'print-ocx'), '3.1.0', 'marketing-web.war', '浏览器插件', 'IE 内核依赖', P('国产浏览器不支持', 'bad')],
+        [TWO('ojdbc8', 'com.oracle:ojdbc8'), '19.7.0.0', 'marketing-web.war', 'JDBC 驱动', 'Druid 加载', P('目标库需换驱动', 'warn')],
+        [TWO('Druid', 'com.alibaba:druid'), '1.2.8', 'marketing-web.war', '连接池', '与容器池并存', P('连接池归属待确认', 'warn')],
+        [TWO('commons-logging', 'commons-logging:1.2'), '1.2', 'marketing-web.war', '日志门面', '未 relocate', P('与容器同名类', 'mute')]
+      ], {sel: 0}), {tight: true, pager: pg('第 1—5 条，共 214 条', 1)})}
+    </div>
+    <div class="col">
+      ${card('技术栈与中间件构成', 'RULESET 2026.11', `
+        <dl class="kv" style="grid-template-columns:72px 1fr;row-gap:6px">
+          <dt>运行时</dt><dd>OpenJDK 8u382（目标替换毕昇 JDK 8）</dd>
+          <dt>框架</dt><dd>Spring Boot 2.7.18 · Spring MVC 5.3.31</dd>
+          <dt>数据访问</dt><dd>MyBatis 3.5.13 · Druid 1.2.8 · ojdbc8 19.7</dd>
+          <dt>前端</dt><dd>Vue 3.4 + Vite 5 · target = es2020</dd>
+          <dt>打包形态</dt><dd>war 未 relocate · 镜像单架构 amd64</dd>
+        </dl>
+        <div style="border-top:1px solid var(--line2);margin:10px 0 8px"></div>
+        <div class="mini" style="margin-bottom:5px;color:#8A9AB0">中间件构成（来自依赖与部署配置）</div>
+        <table class="t c xs"><thead><tr><th style="width:30%">子类</th><th>现网</th><th>目标</th></tr></thead><tbody>
+          <tr><td>应用服务器</td><td>Tomcat 9</td><td>中创 InforSuite V10</td></tr>
+          <tr><td>数据库</td><td>Oracle 19c</td><td>达梦 DM8</td></tr>
+          <tr><td>消息队列</td><td class="mini">未使用</td><td class="mini">—</td></tr>
+          <tr><td>缓存</td><td>Redis 6</td><td>Tair（协议兼容）</td></tr>
+          <tr><td>网关</td><td>Nginx 1.20</td><td>国产化 Nginx</td></tr>
+        </tbody></table>`, {tight: true})}
+    </div>
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-06 风险清单与部署路径
+   --------------------------------------------------------------- */
+SCREENS.v406 = {
+  tab: '部署风险分析', title: '风险清单与部署路径', name: '风险清单',
+  act: `<button class="btn" data-drawer="risk-review">复核风险点</button><button class="btn" data-drawer="rule-conflict">规则冲突检查</button><button class="btn">矩阵透视</button><button class="btn pri">${ico('down', 14)}导出部署风险分析报告</button>`,
+  body: () => kpis([
+    {l: '风险点', v: 23, s: 'RSK-2026-011 · 按七类关系归类'},
+    {l: '阻断', v: 2, s: '未吸收，需整改', cls: 'bad'},
+    {l: '严重', v: 7, s: '其中 3 条仅静态', cls: 'warn'},
+    {l: '未验证', v: 4, s: '规则库无条目', cls: 'warn'},
+    {l: '可部署性评分', v: 50, u: '分', s: '最差路径 · 不可行', cls: 'bad'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('风险清单', '共 23 条 · RISK-LIB v37', table([
+        {t: '风险点', w: '14%'}, {t: '关系', w: '8%'}, {t: '两侧对象', w: '30%'}, {t: '等级', w: '12%'}, {t: '验证状态', w: '14%'}, {t: '操作', w: '22%'}
+      ], [
+        ['<b>RSK-0031</b>', T('C–E'), '报表引擎 native 库 × 鲲鹏 920（ARM64）', P('阻断', 'bad'), P('仅静态', 'mute'), OPS('看依据', '转问题单')],
+        ['<b>RSK-0028</b>', T('C–M'), 'ActiveX 打印控件 × 国产浏览器内核', P('阻断', 'bad'), P('仅静态', 'mute'), OPS('看依据', '转问题单')],
+        ['<b>RSK-0022</b>', T('C–M'), 'ojdbc8 × 达梦 DM8（驱动/方言）', P('严重', 'warn'), P('已实测', 'ok'), OPS('看依据')],
+        ['<b>RSK-0019</b>', T('A–M'), 'marketing-web.war × 中创（自带连接池）', P('严重', 'warn'), P('仅静态', 'mute'), OPS('看依据')]
+      ], {sel: 0}), {tight: true, ops: `<span class="seg"><span class="on">全部 23</span><span>阻断 2</span><span>未验证 4</span></span>`, pager: pg('第 1—4 条，共 23 条', 1)})}
+    </div>
+    <div class="col">
+      ${card('部署路径聚合', '4 条 · 按关系取最高', `
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12.5px"><b>report-engine · 中创 · 鲲鹏</b><span style="margin-left:auto;color:#B02A2A;font-weight:700">50</span></div>
+            <div class="bar bad" style="margin-top:4px"><i style="width:50%"></i></div>
+            <div class="mini" style="margin-top:3px">阻断 1 · 严重 1 · 未验证 1　${P('不可行', 'bad')}</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12.5px"><b>marketing-web · 中创 · 麒麟</b><span style="margin-left:auto;color:#A2650A;font-weight:700">62</span></div>
+            <div class="bar warn" style="margin-top:4px"><i style="width:62%"></i></div>
+            <div class="mini" style="margin-top:3px">阻断 1 · 严重 2 · 未验证 1　${P('需改造', 'warn')}</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12.5px"><b>marketing-web · Tomcat · 海光</b><span style="margin-left:auto;color:#076D55;font-weight:700">86</span></div>
+            <div class="bar ok" style="margin-top:4px"><i style="width:86%"></i></div>
+            <div class="mini" style="margin-top:3px">严重 1 · 提示 2　${P('可部署', 'ok')}</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--line2);margin-top:10px;padding-top:8px">
+          <div class="mini">评分 = 100 − Σ 六类关系最高扣分；存在未吸收阻断边时封顶 59。同一组件换环境即换结论。</div>
+        </div>`)}
+    </div>
+  </div>
+  <div class="mt">${card('替换建议（按制品）', '3 条 · 四档：直接替换 / 适配替换 / 重构替换 / 不可替换', `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div class="pcard">
+        <div class="mini">marketing-web.war · 现网 Oracle 19c</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px">→ 达梦 DM8 <span class="pill warn" style="margin-left:4px">适配替换</span></div>
+        <div class="mini" style="margin-top:5px">待改依赖库 ojdbc8 → DmJdbcDriver · 8 条验证用例</div>
+      </div>
+      <div class="pcard">
+        <div class="mini">marketing-web.war · 现网 Tomcat 9</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px">→ 中创 InforSuite V10 <span class="pill ok" style="margin-left:4px">直接替换</span></div>
+        <div class="mini" style="margin-top:5px">无待改依赖库 · 3 条验证用例</div>
+      </div>
+      <div class="pcard">
+        <div class="mini">report-engine-5.2.1 · 原生库依赖</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px">→ 无 ARM 介质 <span class="pill bad" style="margin-left:4px">不可替换</span></div>
+        <div class="mini" style="margin-top:5px">保留/隔离或申请豁免 · 见 ${L('替换候选库')}</div>
+      </div>
+    </div>`, {tight: true})}</div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-07 风险库与替换库
+   --------------------------------------------------------------- */
+SCREENS.v407 = {
+  tab: '部署风险分析', title: '风险库与替换库', name: '风险库',
+  act: `<button class="btn" data-drawer="rule-revise">修订规则</button><button class="btn" data-drawer="cert-verify">校验证书</button><button class="btn">导入厂商公告</button><button class="btn" data-drawer="cert-import">导入认证与测评</button><button class="btn pri" data-drawer="rule-toggle">${ico('plus', 14)}新增风险规则</button>`,
+  body: () => `<div class="g12 start">
+    ${card('关系类型', '412 条规则 · RISK-LIB v37', `<div class="list">
+      ${[
+        ['C–C  组件-组件', '同名类 · 传递依赖 · SPI 冲突', '57 条', ''],
+        ['C–A  组件-制品', 'relocate · 排除 · 重复打包', '48 条', ''],
+        ['C–M  组件-中间件', '方言 · 驱动 · 私有 API', '96 条', 'on'],
+        ['C–E  组件-环境', '架构 · 运行时 · 内核', '73 条', ''],
+        ['A–M  制品-中间件', '规范版本 · JNDI · 连接池', '52 条', ''],
+        ['A–E  制品-环境', '架构标签 · glibc · 字符集', '45 条', ''],
+        ['M–E  中间件-环境', '介质 · OS · 国密', '41 条', '']
+      ].map(x => `<div class="li ${x[3]}"><div><div class="nm">${x[0]}</div><div class="sb">${x[1]}</div></div><div class="ct">${x[2]}</div></div>`).join('')}
+    </div>`)}
+    ${card('RL-0142 · 报表引擎 native 库', 'C–E · v5.0—5.3 · 阻断', `<dl class="kv" style="grid-template-columns:76px 1fr;row-gap:7px">
+      <dt>关系类型</dt><dd>C–E（组件 ↔ 环境）</dd>
+      <dt>两侧对象</dt><dd>report-engine-core 5.0—5.3 × CPU 架构 ARM64 / LoongArch</dd>
+      <dt>结论</dt><dd>${P('已知冲突', 'bad')} 仅提供 linux-x86_64 预编译库</dd>
+      <dt>依据</dt><dd>厂商 2026-03 兼容性说明第 4 条；实测 <span class="mono">readelf -h</span> Machine = X86-64</dd>
+      <dt>处置建议</dt><dd>升级 6.0（提供 aarch64）或替换为纯 Java 报表引擎</dd>
+      <dt>有效期</dt><dd>2027-03-31 · 复核人 王工</dd>
+    </dl>
+    <div style="border-top:1px solid var(--line2);margin-top:11px;padding-top:9px;display:flex;align-items:center;gap:10px">
+      <span class="mini">历史版本 v36 / v35 可回溯，历史结论保留原引用</span>
+      <span style="margin-left:auto;display:flex;gap:8px"><button class="btn sm">修订</button><button class="btn sm">停用</button></span>
+    </div>
+    <div style="border-top:1px solid var(--line2);margin-top:9px;padding-top:9px;display:flex;align-items:center;gap:8px;font-size:12px">
+      <span class="mini">最近命中</span><b>RSK-0031</b><span class="mini">示例调度系统 V2.4.2 · 11-17 · report-engine / 中创 / 鲲鹏</span>${L('查看任务')}
+    </div>`, {tight: true})}
+  </div>
+  <div class="mt">${card('替换候选库', '12 条候选 · 厂商声明与实测结论分列', table([
+    {t: '现网中间件', w: '15%'}, {t: '国产候选', w: '21%'}, {t: '兼容判据', w: '15%'}, {t: '客户端库 / 驱动', w: '21%'}, {t: '实测结论', w: '14%'}, {t: '来源', w: '14%'}
+  ], [
+    ['Oracle 19c', '达梦 DM8 / 金仓 KES', 'JDBC 规范 + 方言', 'ojdbc8 → DmJdbcDriver', P('需实测', 'warn'), '厂商声明'],
+    ['WebLogic 12c', 'TongWeb 7 / InforSuite V10', 'Servlet / JNDI', 'weblogic.jar（私有 API）', P('需重构', 'bad'), '厂商声明'],
+    ['IBM MQ', 'TongLINK/Q / RocketMQ', 'JMS / 自有协议', 'com.ibm.mq（私有）', P('需实测', 'warn'), '认证证书'],
+    ['Redis 6', 'Tair / Tendis', 'RESP 线协议', 'jedis / lettuce', P('已实测可切换', 'ok'), '实测']
+  ], {cls: 'xs'}), {tight: true, ops: L('按制品查看替换建议 →')})}</div>`
+};
+
+SCREENS.v403 = {
+  tab: '任务与编排', title: '执行编排与进度', name: '执行进度',
+  act: `<button class="btn">任务档案</button><button class="btn">暂停</button><button class="btn pri">${ico('refresh', 13)}重试失败单元</button>`,
+  ctx: ctx([
+    {k: '任务', v: 'CMP-2026-0012 · 示例调度系统 V2.4.2'},
+    {k: '轮次', v: '第 2 轮 · 国产目标'},
+    {k: '执行策略', v: '先非国产后国产，两侧可并行'},
+    {k: '启动', v: '20:10 · 张工'}
+  ], '返回任务列表'),
+  body: () => card('执行链路', '8 个执行单元 · 已完成 5', `<div class="steps">
+      ${[['U1', '部署扫描', '完成', 'done'], ['U2', '非国产执行', '完成', 'done'], ['U3', '国产执行', '第 2 轮进行中', 'now'], ['U4', '浏览器比对', '等待 U2/U3', ''], ['U5', 'APM 工具检查', '就绪 2/3', 'done'], ['U6', '数据比对', '等待APM 工具', ''], ['U7', '性能比对', '前置未满足', 'fail'], ['U8', '汇总报告', '未开始', '']].map(x =>
+        `<div class="step ${x[3]}"><div class="no">${x[3] === 'done' ? '✓' : x[0].replace('U', '')}</div><div class="tt">${x[1]}</div><div class="ss">${x[2]}</div></div>`).join('')}
+    </div>
+    <div style="border-top:1px solid var(--line2);margin-top:11px;padding-top:9px;display:flex;align-items:center;gap:15px;font-size:11.5px;color:#577392">
+      <span style="color:#7A8DA6">环境与APM 工具自检</span>
+      <span>环境可用 ${P('通过', 'ok')} ${P('通过', 'ok')}</span>
+      <span>字体 ${P('通过', 'ok')} ${P('通过', 'ok')}</span>
+      <span>编码 = 3 ${P('通过', 'ok')} ${P('通过', 'ok')}</span>
+      <span>截图能力 ${P('通过', 'ok')} ${P('通过', 'ok')}</span>
+      <span>APM 工具 ${P('—', 'mute')} ${P('2 / 3 就绪', 'warn')}</span>
+      <span class="mini" style="margin-left:auto">执行前 30 秒内完成，结果留痕</span>
+    </div>`)
+  + `<div class="g21 mt">
+    <div class="col">
+      ${card('执行单元', '共 9 个', table([
+        {t: '单元', w: '7%'}, {t: '测试模块', w: '15%'}, {t: '对象 / 环境', w: '21%'}, {t: '状态', w: '10%'}, {t: '耗时', w: '10%'}, {t: '结果', w: '25%'}, {t: '操作', w: '12%'}
+      ], [
+        ['U1', '部署风险分析', TWO('制品 + 部署清单', 'scan-0031'), P('完成', 'ok'), '00:03:12', '214 组件 · 23 风险点', OPS('查看')],
+        ['U2', '全部已选模块', TWO('非国产基线', 'B0 · 只跑一次'), P('完成', 'ok'), '00:18:40', '46 / 46 页', OPS('查看')],
+        ['U3', '全部已选模块', TWO('国产目标', 'T · 麒麟 V10 SP3'), P('执行中', 'info'), '00:12:05', '31 / 46 页', OPS('查看', '暂停')],
+        ['U4', '浏览器比对', 'U2 × U3 配对', P('等待中', 'mute'), '—', '前置：U3 采集完成', OPS('—')],
+        ['U7', '性能比对', 'PF-004 订单链路', P('已跳过', 'warn'), '—', '前置未满足，不记通过', OPS('看原因')]
+      ], {sel: 2}), {tight: true, pager: pg('显示第 1—5 条，共 9 个执行单元', 1)})}
+    </div>
+    <div class="col">
+      ${card('本轮进度', '第 2 轮', `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <div class="bar" style="height:10px"><i style="width:62%"></i></div><b style="font-size:14px">62%</b>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="stat"><div class="l">已完成</div><div class="v" style="color:#076D55">5</div></div>
+          <div class="stat"><div class="l">运行中</div><div class="v" style="color:#155CCE">1</div></div>
+          <div class="stat"><div class="l">等待</div><div class="v">2</div></div>
+          <div class="stat"><div class="l">跳过</div><div class="v" style="color:#A2650A">1</div></div>
+        </div>
+        <div class="mini" style="margin-top:10px">已耗时 00:42:18 · 预计剩余 00:35 · 基线本轮不重跑</div>`)}
+      ${card('失败与重跑', '保留历次尝试', `
+        <div class="mini" style="line-height:1.7">U3 于 20:24 发生一次会话中断（第 31 页），自动重跑 1 次后继续；重跑记录保留，不覆盖原结果。</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm">重跑失败页</button><button class="btn sm">跳过并记录</button></div>
+        <div class="mini" style="margin-top:9px">第 2 轮结束后生成结果版本 v2；基线轮不重跑。</div>`)}
+    </div>
+  </div>`
+};
+
+SCREENS.v402 = {
+  tab: '任务与编排', title: '新建兼容测试任务', name: '新建任务',
+  act: `<button class="btn" data-drawer="task-copy">复制历史任务</button><button class="btn" data-drawer="task-edit">修改配置</button><button class="btn">保存草稿</button><button class="btn pri">${ico('play', 13)}创建并启动</button>`,
+  ctx: ctx([
+    {k: '被测系统', v: '示例调度系统 / V2.4.2'},
+    {k: '平台环境', v: '非国产基线与国产目标各一套，任务只选模块与用例范围'},
+    {k: '执行依赖', v: '系统固定 DAG，用户不排顺序'}
+  ], '查看系统版本'),
+  body: () => `<div class="g21">
+    <div class="col">
+      ${card('基本信息', '任务号保存后生成', `
+        <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px 14px">
+          <div class="fld" style="grid-column:span 3"><label>任务名称<em>*</em></label><div class="inp">示例调度系统 V2.4.2 国产化兼容测试</div></div>
+          <div class="fld"><label>被测系统<em>*</em></label><div class="selbox">示例调度系统</div></div>
+          <div class="fld"><label>系统版本<em>*</em></label><div class="selbox">V2.4.2（2026-11-10 构建）</div></div>
+          <div class="fld"><label>计划完成时间</label><div class="inp">2026-11-28</div></div>
+          <div class="fld" style="grid-column:span 3"><label>任务说明</label><div class="ta" style="min-height:52px">面向信创验收的兼容性测试。平台提供非国产基线与国产目标两套环境，任务不配置环境。</div></div>
+        </div>`)}
+      ${card('选择测试模块', '各自独立勾选', `
+        <div class="modpick">
+          <div class="mod on"><div class="hd"><span class="chk on"><i></i></span>部署风险分析</div><div class="ds">制品上传即触发扫描，按四域关系与规则库提出部署风险，不依赖目标环境 · 规则库 RISK-LIB v37</div></div>
+          <div class="mod on"><div class="hd"><span class="chk on"><i></i></span>浏览器比对</div><div class="ds">两侧按同一脚本采集截图与 DOM，做像素、结构、文本三平面比对 · 视口与阈值取平台模板</div></div>
+          <div class="mod on"><div class="hd"><span class="chk on"><i></i></span>数据比对</div><div class="ds">表级、接口级、追踪级三层分别接入与比对，每层独立做乱码检测 · 追踪级需 APM 工具 就绪</div></div>
+          <div class="mod"><div class="hd"><span class="chk"><i></i></span>性能比对</div><div class="ds">两侧同场景、同数据量、同并发各压一轮，计算退化并判定可接受性 · 守卫：该业务链路的页面与数据比对通过</div></div>
+        </div>
+        <div class="dag" style="margin-top:12px">${ico('share', 13)}执行依赖　<b>部署扫描</b><i>→</i><b>两侧环境执行</b><i>→</i><b>浏览器 / 数据比对</b><i>→</i><b>性能比对</b><i>→</i><b>汇总</b></div>`)}
+    </div>
+    <div class="col">
+      ${card('分批补齐', '可后补，不阻断其他模块', `
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="border:1px solid var(--line);border-radius:9px;padding:10px 12px">
+            <div style="display:flex;align-items:center"><b style="font-size:12.5px">① 软件制品</b>${P('已传 2 个', 'ok')}</div>
+            <div class="mini" style="margin-top:5px">marketing-web.war · report-engine-5.2.1.zip</div>
+            <div style="margin-top:7px">${L('继续上传')}</div>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:9px;padding:10px 12px">
+            <div style="display:flex;align-items:center"><b style="font-size:12.5px">② 部署后访问地址</b>${P('2 / 3 节点', 'warn')}</div>
+            <div class="mini" style="margin-top:5px">node-03 未填；采集前提示缺失</div>
+            <div style="margin-top:7px">${L('补录地址')}</div>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:9px;padding:10px 12px">
+            <div style="display:flex;align-items:center"><b style="font-size:12.5px">③ APM 工具检测</b>${P('2 / 3 就绪', 'warn')}</div>
+            <div class="mini" style="margin-top:5px">node-03 APM 工具未安装；可反复检测并留痕</div>
+            <div style="margin-top:7px">${L('立即检测')}</div>
+          </div>
+        </div>`)}
+      ${note('<b>三项录入都可后补</b>：制品未传时部署模块不展开扫描；访问地址未填时浏览器模块在采集前提示缺项；APM 工具未就绪时数据模块标「该层未覆盖」。都不阻断其他模块执行。')}
+    </div>
+  </div>`
+};
+
+SCREENS.v401 = {
+  tab: '总览', title: '兼容性测试', name: '兼容测试任务',
+  act: `<button class="btn">${ico('box', 14)}测试资产</button><button class="btn pri" data-go="v402">${ico('plus', 14)}新建兼容测试</button>`,
+  ctx: ctx([
+    {k: '被测系统', v: '示例调度系统 / V2.4.2'},
+    {k: '非国产基线', v: 'Windows Server 2022 · Chrome 119 · Oracle 19c'},
+    {k: '国产目标', v: '麒麟 V10 SP3 · 奇安信 132 · 达梦 DM8'}
+  ], '查看平台环境池'),
+  body: () => kpis([
+    {l: '在测系统', v: 12, s: '本周新增 2 个'},
+    {l: '执行中任务', v: 3, s: '第 2 轮国产环境 1 项'},
+    {l: '待跟踪差异', v: 27, s: '浏览器 12 · 数据 6 · 风险 9'},
+    {l: '阻断级问题', v: 5, s: '需在准出前清零', cls: 'bad'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('兼容测试任务', '共 12 条', table([
+        {t: '任务', w: '18%'}, {t: '被测系统 / 版本', w: '18%'}, {t: '测试模块', w: '19%'}, {t: '执行进度', w: '13%'}, {t: '结论', w: '11%'}, {t: '更新时间', w: '10%'}, {t: '操作', w: '11%'}
+      ], [
+        [TWO('CMP-2026-0012', '第 2 轮 · 国产'), TWO('示例调度系统', 'V2.4.2'), '<span class="nowrap">部署·浏览器·数据</span>', `<div style="display:flex;align-items:center;gap:8px"><div class="bar ok" style="width:52px"><i style="width:62%"></i></div><span class="mini">62%</span></div>`, P('执行中', 'info'), '<span class="nowrap">11-17 20:10</span>', OPS('查看', '暂停')],
+        [TWO('CMP-2026-0011', '第 1 轮 · 国产'), TWO('配电自动化系统', 'V2.4.1'), '<span class="nowrap">部署·浏览器·性能</span>', `<div style="display:flex;align-items:center;gap:8px"><div class="bar" style="width:52px"><i style="width:100%"></i></div><span class="mini">100%</span></div>`, P('有条件通过', 'warn'), '<span class="nowrap">11-17 11:02</span>', OPS('看进度', '报告')],
+        [TWO('CMP-2026-0010'), TWO('示例台账系统', 'V1.8.2'), '<span class="nowrap">部署·数据</span>', `<div style="display:flex;align-items:center;gap:8px"><div class="bar ok" style="width:52px"><i style="width:100%"></i></div><span class="mini">100%</span></div>`, P('通过', 'ok'), '<span class="nowrap">11-16 17:40</span>', OPS('查看', '报告')],
+        [TWO('CMP-2026-0009'), TWO('示例分析系统', 'V1.8.0'), '部署', `<div style="display:flex;align-items:center;gap:8px"><div class="bar ok" style="width:52px"><i style="width:100%"></i></div><span class="mini">100%</span></div>`, P('通过', 'ok'), '<span class="nowrap">11-16 09:12</span>', OPS('查看')],
+        [TWO('CMP-2026-0008', '环境自证失败'), TWO('示例调度系统', 'V2.4.1'), '<span class="nowrap">浏览器·性能</span>', `<div style="display:flex;align-items:center;gap:8px"><div class="bar" style="width:52px"><i style="width:0"></i></div><span class="mini">0%</span></div>`, P('未形成结论', 'bad'), '<span class="nowrap">11-15 16:05</span>', OPS('查看原因', '重跑')]
+      ], {sel: 0}), {tight: true, pager: pg('显示第 1—5 条，共 12 条', 1)})}
+    </div>
+    <div class="col">
+      ${card('模块状态与最近轮次', '按任务统计', `
+        <table class="t c" style="margin-bottom:2px"><thead><tr><th style="width:42%">模块</th><th class="c">执行中</th><th class="c">待跟踪</th><th class="c">阻断</th></tr></thead><tbody>
+          <tr><td>部署风险分析</td><td class="c">2</td><td class="c">9</td><td class="c" style="color:#B02A2A;font-weight:600">2</td></tr>
+          <tr><td>浏览器比对</td><td class="c">1</td><td class="c">12</td><td class="c" style="color:#B02A2A;font-weight:600">1</td></tr>
+          <tr><td>数据比对</td><td class="c">1</td><td class="c">6</td><td class="c" style="color:#B02A2A;font-weight:600">2</td></tr>
+          <tr><td>性能比对</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+        </tbody></table>
+        <div style="border-top:1px solid var(--line2);margin:10px 0 12px"></div>
+        <div class="mini" style="margin-bottom:8px;color:#8A9AB0">最近轮次</div>
+        <div class="kv" style="grid-template-columns:64px 1fr;row-gap:6px">
+          <dt>任务</dt><dd>CMP-2026-0012 · 第 2 轮</dd>
+          <dt>执行环境</dt><dd>国产目标 · 麒麟 V10 SP3</dd>
+          <dt>轮次结论</dt><dd>${P('有条件通过', 'warn')}</dd>
+          <dt>问题统计</dt><dd>阻断 1 · 严重 5 · 未验证 6</dd>
+        </div>
+        <div style="margin-top:11px;display:flex;gap:8px;align-items:center"><button class="btn sm">轮次对比</button>${L('结果分析报告 →')}</div>`)}
+    </div>
+  </div>`
+};
+
+
+function page(o){
+  const tabbar = o.tabs === false ? '' : `<div class="tabs">${TABS.map(t => `<div class="tab ${t === o.tab ? 'on' : ''}">${t}</div>`).join('')}</div>`;
+  return `<div class="crumb">专业测试<i>/</i><b>兼容性测试</b>${o.tab && o.tabs !== false ? `<i>/</i><b>${o.tab}</b>` : (o.crumb ? `<i>/</i><b>${o.crumb}</b>` : '')}</div>
+    <div class="ph"><div><h1>${o.title}</h1>${o.sub ? `<div class="sub">${o.sub}</div>` : ''}</div><div class="pact">${o.act || ''}</div></div>
+    ${tabbar}${o.ctx || ''}${o.body}`;
+}
+
+
+/* ---------------------------------------------------------------
+   V6-12 数据差异明细
+   --------------------------------------------------------------- */
+SCREENS.v412 = {
+  tab: '数据比对', title: '数据差异明细', name: '数据差异',
+  act: `<button class="btn">导出差异清单</button><button class="btn pri">${ico('file', 13)}生成数据兼容报告</button>`,
+  ctx: ctx([
+    {k: '比对批次', v: 'DCP-2026-0007 · 第 2 轮'},
+    {k: '覆盖', v: '表级 3 张 · 接口级 1,284 条 · 追踪级 2 / 3 节点'},
+    {k: '差异', v: '37 行 · 乱码 12 处'}
+  ], '查看比对配置'),
+  body: () => kpis([
+    {l: '表级比对行数', v: '128,430', s: '3 张表 · 按主键分片'},
+    {l: '接口响应', v: '1,284', s: '按 trace 配对'},
+    {l: '差异行', v: 37, s: '表级 24 · 接口 9 · 追踪 4', cls: 'warn'},
+    {l: '乱码命中', v: 12, s: '表级 7 · 接口 3 · 追踪 2', cls: 'bad'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('差异明细', '共 37 条 · 当前显示 5 条', table([
+        {t: '层', w: '10%'}, {t: '定位', w: '25%'}, {t: '基线值', w: '19%'}, {t: '目标值', w: '17%'}, {t: '差异类型', w: '13%'}, {t: '等级', w: '16%'}
+      ], [
+        ['<span class="nowrap">表级</span>', TWO('TB-CUST.CUST_NAME · C-100231', 'VARCHAR2(40)'), '广东电网能源发展有限公司', '广东电网能源发展有限公', P('截断', 'bad'), P('阻断', 'bad')],
+        ['<span class="nowrap">表级</span>', TWO('TB-CUST.REMARK · C-100244', 'VARCHAR2(500)'), '备注：客户要求…', '备注：客户要求\uFFFD\uFFFD', P('替换符', 'bad'), P('阻断', 'bad')],
+        ['<span class="nowrap">表级</span>', TWO('TB-ORDER.BALANCE · O-8821', 'DECIMAL(18,2)'), '128400.00', '128400', P('精度', 'warn'), P('严重', 'warn')],
+        ['<span class="nowrap">接口级</span>', TWO('/order/submit · trace 7f2c', 'response.amt'), '128400.00', '128400', P('精度', 'warn'), P('严重', 'warn')],
+        ['<span class="nowrap">追踪级</span>', TWO('trace 9a11 · 第 3 条 SQL', 'WHERE CUST_NAME = ?'), '参数：广东电网能源发展有限公司', '参数被截断（13 字）', P('参数截断', 'bad'), P('严重', 'warn')]
+      ], {sel: 0}), {tight: true, ops: `<span class="seg"><span class="on">全部 37</span><span>表级 24</span><span>接口 9</span><span>追踪 4</span></span>`, pager: pg('第 1—5 条，共 37 条', 1)})}
+    </div>
+    <div class="col">
+      ${card('三层乱码检测', '共 12 处', `<div style="padding-top:2px">
+        ${barrow('表级', 7, 'bad', 12)}
+        ${barrow('接口级', 3, 'bad', 12)}
+        ${barrow('追踪级', 2, 'warn', 12)}
+      </div>
+      <div class="mini" style="margin-top:6px">表级截断集中在 CUST_NAME：VARCHAR2(40) 按字节，UTF-8 下只存 13 个汉字。</div>`)}
+      ${card('字段长度换算', '按目标字符集', `<table class="t c xs"><thead><tr><th style="width:30%">字段</th><th>定义</th><th>GBK 汉字</th><th>UTF-8 汉字</th></tr></thead><tbody>
+        <tr><td>CUST_NAME</td><td>VARCHAR2(40)</td><td>20</td><td>13</td></tr>
+        <tr><td>ADDR</td><td>VARCHAR2(120)</td><td>60</td><td>40</td></tr>
+        <tr><td>REMARK</td><td>VARCHAR2(500)</td><td>250</td><td>166</td></tr>
+      </tbody></table>
+      <div class="mini" style="margin-top:8px">建议按字符语义（达梦 LENGTH_IN_CHAR=1）或扩长并留迁移余量。</div>`)}
+    </div>
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-13 性能比对
+   --------------------------------------------------------------- */
+SCREENS.v413 = {
+  tab: '性能比对', title: '性能比对', name: '性能比对',
+  act: `<button class="btn" data-drawer="perf-freeze">冻结场景</button><button class="btn" data-drawer="perf-threshold">阈值与准入</button><button class="btn" data-drawer="perf-repressure">发起复压</button><button class="btn" data-drawer="sample-detail">采样明细</button><button class="btn pri">${ico('file', 13)}生成性能比对报告</button>`,
+  ctx: ctx([
+    {k: '场景', v: 'PF-004 订单查询与提交'},
+    {k: '执行', v: 'B0 与 T 各 3 轮，取中位数'},
+    {k: '可比性', v: '数据量级、并发梯度、采样窗口一致'}
+  ], '查看压测配置'),
+  body: () => kpis([
+    {l: 'P95 变化', v: '+18.4', u: '%', s: '阈值 ≤ +20%', cls: 'warn'},
+    {l: 'TPS 变化', v: '−6.2', u: '%', s: '阈值 ≥ −20%', cls: 'ok'},
+    {l: '错误率', v: '0.02', u: '%', s: '阈值 ≤ 0.1%', cls: 'ok'},
+    {l: '判定', v: '通过', s: 'P99 待复压（不可比）', cls: 'ok'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('指标比对', '两侧各 3 轮取中位数', table([
+        {t: '指标', w: '22%'}, {t: '非国产基线 B0', w: '18%'}, {t: '国产目标 T', w: '18%'}, {t: '变化', w: '13%'}, {t: '阈值', w: '14%'}, {t: '判定', w: '15%'}
+      ], [
+        ['P50 响应时间', '182 ms', '214 ms', '+17.6%', '≤ +20%', P('通过', 'ok')],
+        ['P95 响应时间', '420 ms', '497 ms', '+18.4%', '≤ +20%', P('通过', 'ok')],
+        ['P99 响应时间', '860 ms', '1,120 ms', '+30.2%', '≤ +20%', P('不通过', 'bad')],
+        ['TPS', '1,240', '1,163', '−6.2%', '≥ −20%', P('通过', 'ok')],
+        ['错误率', '0.01%', '0.02%', '+0.01pp', '≤ 0.1%', P('通过', 'ok')],
+        ['平均 CPU 使用率', '46%', '63%', '+17pp', '≤ 80%', P('通过', 'ok')]
+      ], {sel: 1}), {tight: true, ops: L('导出指标 / 火焰图'), pager: pg('显示全部 6 项指标', 1)})}
+    </div>
+    <div class="col">
+      ${card('资源画像与可比性', '同并发 200 · 同数据集', `<div style="padding-top:2px">
+        ${barrow('CPU', 63, 'warn', 100)}
+        ${barrow('内存', 71, 'warn', 100)}
+        ${barrow('磁盘 IO', 38, '', 100)}
+        ${barrow('连接池', 52, '', 100)}
+        ${barrow('GC 占比', 9, 'warn', 100)}
+      </div>
+      <div style="border-top:1px solid var(--line2);margin:9px 0 7px"></div>
+      <table class="t c xs"><thead><tr><th style="width:34%">可比性条件</th><th>B0</th><th>T</th><th style="width:22%">结论</th></tr></thead><tbody>
+        <tr><td>数据量级</td><td>128 万行</td><td>128 万行</td><td>${P('一致', 'ok')}</td></tr>
+        <tr><td>并发梯度</td><td>50/100/200</td><td>50/100/200</td><td>${P('一致', 'ok')}</td></tr>
+        <tr><td>采样窗口</td><td>10 min</td><td>10 min</td><td>${P('一致', 'ok')}</td></tr>
+      </tbody></table>
+      <div class="note w" style="margin-top:8px;padding:7px 10px">${ico('alert', 14)}<div>P99 越界集中在 200 并发长尾，疑与跨 NUMA 调度和 GC 停顿有关，建议绑核后复压。</div></div>`)}
+    </div>
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-14 报告与准出
+   --------------------------------------------------------------- */
+SCREENS.v414 = {
+  tab: '报告与准出', title: '报告与准出', name: '报告与准出',
+  act: `<button class="btn" data-drawer="rectify-add">登记整改</button><button class="btn" data-drawer="unverified-add">登记未验证</button><button class="btn" data-drawer="retest">发起复测</button><button class="btn pri" data-drawer="exit-rule">${ico('check', 13)}核对准出</button>`,
+  body: () => kpis([
+    {l: '总体结论', v: '有条件通过', s: 'CMP-2026-0012 · 第 2 轮', cls: 'warn'},
+    {l: '阻断未清', v: 1, s: '合同打印分页错位', cls: 'bad'},
+    {l: '未验证项', v: 6, s: '不得写成「不支持」', cls: 'warn'},
+    {l: '证据文件', v: 214, s: '全部已归档'}
+  ]) + `<div class="g11">
+    ${card('模块结论汇总', '第 2 轮', table([
+      {t: '测试模块', w: '19%'}, {t: '范围', w: '28%'}, {t: '结论', w: '25%'}, {t: '阻断', w: '9%'}, {t: '严重', w: '9%'}, {t: '未验证', w: '10%'}
+    ], [
+      ['部署风险分析', '214 组件 × 4 环境组合', '可部署性 50 · 不可行', '2', '5', '4'],
+      ['浏览器比对', '46 页 · 31 处差异', '8 页有差异 · 1 页阻断', '1', '4', '0'],
+      ['数据比对', '12.8 万行 + 1,284 条响应', '37 行差异 · 12 处乱码', '2', '3', '1'],
+      ['性能比对', '4 场景 · 200 并发', '3 通过 · 1 待复压', '0', '1', '2']
+    ], {cls: 'sm'}), {tight: true, ops: L('四份模块报告')})}
+    ${card('准出条件核对', '7 项中 3 项不满足', `<table class="t c xs"><thead><tr><th style="width:26%">条件</th><th>要求</th><th style="width:34%">实际</th><th style="width:16%">结论</th></tr></thead><tbody>
+      <tr><td>P0 组合执行覆盖</td><td>100%</td><td>4 / 4 已执行</td><td>${P('满足', 'ok')}</td></tr>
+      <tr><td>阻断级缺陷</td><td>= 0</td><td>1 项（合同打印分页）</td><td>${P('不满足', 'bad')}</td></tr>
+      <tr><td>严重级修复率</td><td>100% 或书面接受</td><td>4 项中 2 项已修复</td><td>${P('不满足', 'bad')}</td></tr>
+      <tr><td>用例通过率</td><td>≥ 95%</td><td>96.4%（分母不含未执行）</td><td>${P('满足', 'ok')}</td></tr>
+    </tbody></table>`)}
+  </div>
+  <div class="g11 mt">
+    ${card('轮次与版本', '基线一次 · 国产多轮', `<table class="t c xs"><thead><tr><th style="width:16%">版本</th><th style="width:32%">轮次</th><th>差异</th><th>阻断</th><th style="width:28%">发布时间</th></tr></thead><tbody>
+      <tr><td>v2</td><td>第 2 轮 · 国产</td><td>31</td><td>1</td><td>11-17 20:40</td></tr>
+      <tr><td>v1</td><td>第 1 轮 · 国产</td><td>43</td><td>3</td><td>11-16 18:20</td></tr>
+      <tr><td>基线</td><td>基线轮 · 非国产</td><td>—</td><td>—</td><td>11-15 10:00</td></tr>
+    </tbody></table>
+    <div class="mini" style="margin-top:8px">较上轮收敛：差异 −12、阻断 −2；整改建议 4 项待落实。</div>`)}
+    ${card('未验证项（必须披露）', '6 项', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px;color:#577392">
+      <span>① 龙芯 LoongArch 环境未就绪</span><span>② 国密双证书链路未接通</span>
+      <span>③ 数据追踪级 node-03 未装 APM 工具</span><span>④ 打印控件替换方案未定</span>
+      <span>⑤ GB18030 字符集分支未执行</span><span>⑥ 性能场景 PF-005 未压测</span>
+    </div>
+    <div class="mini" style="margin-top:8px;color:#885206">以上计入「未验证」，不计通过率分母，也不计缺陷。</div>`)}
+  </div>`
+};
+
+
+/* ================= V6 新增入口（抽屉） ================= */
+const DR = {
+  'task-edit': ['修改任务专业配置', [
+    ['任务', 'CMP-2026-0012 · 示例调度系统 V2.4.2'],
+    ['测试模块', '部署 ✓　浏览器 ✓　数据 ✓　性能 ✓'],
+    ['页面范围', '脚本 marketing-e2e-v3.2.1（46 页）'],
+    ['性能场景', 'PF-005 · 200 并发 · 10 min 采样'],
+    ['变更说明', '补充数据模块追踪级 node-03']
+  ], '保存后生成配置版本 v3；已启动的第 2 轮保留 v2 引用，前后差异可追溯。'],
+  'task-copy': ['复制历史任务', [
+    ['来源任务', 'CMP-2026-0009 · 第 1 轮'],
+    ['带出内容', '系统版本、模块选择、页面范围、性能场景'],
+    ['新任务', '自动生成编号，草稿状态'],
+    ['保留引用', '来源任务编号写入任务说明']
+  ], '只复制配置，不复制执行结果与采集物；复制后可再次修改再提交。'],
+  'artifact-replace': ['替换或作废制品', [
+    ['当前制品', 'marketing-web.war · v2.4.2 · SHA256 9f2c…'],
+    ['处理方式', '替换为新版本 / 标记作废'],
+    ['新版本', 'marketing-web.war · v2.4.3'],
+    ['影响范围', '未开始的扫描与采集改用新版本；已完成结果保留原版本引用']
+  ], '作废后历史扫描批次仍可查询，但不再作为新比对的输入。'],
+  'unit-detail': ['执行单元明细', [
+    ['单元', 'U4-PAGE-018 · 订单列表'],
+    ['状态', '失败 · 已重试 1 次'],
+    ['环境', '目标 · 麒麟 V10 SP3 / 奇安信 132'],
+    ['耗时', '00:01:42（第 1 次 00:00:58 中断）'],
+    ['失败原因', '页面加载超时 30s，重试后成功']
+  ], '保留历次尝试记录，不覆盖原结果。'],
+  'batch-query': ['扫描批次', [
+    ['批次', 'SCN-2026-0031 · 11-17 14:20'],
+    ['规则集', 'SCAN-SET v12（冻结）'],
+    ['事实', '214 组件 · 5 类中间件 · 9 个原生依赖'],
+    ['状态', '已完成 · 已生成风险清单']
+  ], '切换批次只改变查看对象，不重新扫描。'],
+  'rule-revise': ['修订风险规则', [
+    ['规则', 'RL-0142 · 报表引擎 native 库'],
+    ['关系类型', 'C–E 组件-环境'],
+    ['修订内容', '版本区间 5.0—5.3 → 5.0—5.4'],
+    ['依据', '厂商 2026-04 公告第 2 条'],
+    ['变更说明', '补充 5.4 仍无 aarch64 介质']
+  ], '修订生成 v38；已生成的历史风险清单继续引用 v37。'],
+  'rule-toggle': ['启停风险规则', [
+    ['规则', 'RL-0142 · 报表引擎 native 库'],
+    ['当前状态', '启用'],
+    ['操作', '停用（仅影响后续匹配）'],
+    ['原因', '等待厂商 6.0 版本确认']
+  ], '停用不改写历史结论；重新生成时标注“规则已停用”。'],
+  'cert-import': ['导入兼容认证与测评报告', [
+    ['文件', 'CERT-2026-0187 达梦DM8-麒麟V10-鲲鹏.pdf（2.4 MB）'],
+    ['证书类型', '生态兼容性互认 / 第三方测评报告 / 商用密码 / 信息安全 / 原厂'],
+    ['证书编号', 'Kylin-NC-2026-0187'],
+    ['认证产品与版本', '达梦数据库管理系统 V8.1'],
+    ['适用环境', '麒麟 V10 SP3 × 鲲鹏 / 海光'],
+    ['有效期 / 发证机构', '2027-06-30 / 麒麟软件有限公司']
+  ], '认证与测评仅作 B 级证据，不替代目标环境实测；过期或范围不符由“校验证书”标记。'],
+  'cert-verify': ['校验证书适用性', [
+    ['证书', 'CERT-2026-0187 · 达梦 DM8 V8.1'],
+    ['认证产品', '达梦数据库管理系统 V8.1'],
+    ['适用环境', '麒麟 V10 / 鲲鹏、海光'],
+    ['有效期', '2027-06-30'],
+    ['结论', '范围内可用；LoongArch 未覆盖']
+  ], '输出可用、过期、范围不符、缺依据四类结论，供风险判定引用。'],
+  'rule-conflict': ['规则冲突与重叠检查', [
+    ['检查范围', '同一对象对 · 相邻版本区间 · 相同环境'],
+    ['冲突组', '3 组（结论相反 1 组、范围重叠 2 组）'],
+    ['建议', '保留 RL-0142，停用 RL-0088']
+  ], '只提示不自动改；由录入人确认后启停。'],
+  'fact-fix': ['修正扫描事实', [
+    ['对象', 'report-engine-core 5.2.1'],
+    ['原识别', 'native 依赖 linux-x86_64'],
+    ['修正为', '另含 aarch64 介质（随 5.2.1-hotfix 提供）'],
+    ['依据', '制品内 META-INF/native/ 目录清单']
+  ], '修正保留事实版本；重新生成风险清单时按新事实匹配。'],
+  'risk-review': ['复核风险点', [
+    ['风险点', 'RSK-2026-011 · 报表引擎 native 库'],
+    ['原等级', '阻断 · 仅静态'],
+    ['复核结论', '维持阻断，验证状态改为“已实测”'],
+    ['依据', '目标环境启动失败日志']
+  ], '复核人、时间与依据一并留痕。'],
+  'candidate-edit': ['维护替换候选', [
+    ['现网中间件', 'Oracle 19c'],
+    ['国产候选', '达梦 DM8 / 金仓 KES'],
+    ['兼容判据', '协议 ✓　API ✓　客户端库 ✓　数据格式 ✓'],
+    ['来源', '厂商声明 + 实测报告'],
+    ['适用环境 / 有效期', '麒麟 V10 · 鲲鹏 / 2027-03-31']
+  ], '实测结论优先于厂商声明；过期自动转“待复核”。'],
+  'plan-confirm': ['确认替换方案', [
+    ['制品', 'marketing-web.war'],
+    ['现网', 'Oracle 19c'],
+    ['选用候选', '达梦 DM8'],
+    ['档位', '适配替换'],
+    ['待改依赖', 'ojdbc8 → DmJdbcDriver（3 处配置）'],
+    ['验证用例', 'TC-ORDER-012 / 018 / 025']
+  ], '方案确认后写入报告与整改清单；变更需重新确认。'],
+  'candidate-compare': ['候选对比', [
+    ['比较对象', '达梦 DM8 × 金仓 KES'],
+    ['判据', '协议、API、客户端库、数据格式、实测结论'],
+    ['可比项', '协议、数据格式'],
+    ['差异项', '驱动私有 API 2 处（达梦）'],
+    ['推荐顺序', 'DM8 → KES（需实测复核）']
+  ], '比较结果只作选型参考，最终以实测与方案确认为准。'],
+  'script-bind': ['页面与关键区绑定', [
+    ['页面', '/order/list · 订单列表'],
+    ['关键区', '操作列、合计行、分页条'],
+    ['视口', '1920×1080@100%（平台模板）'],
+    ['绑定结果', '差异定级按关键区判定']
+  ], '关键区参与等级判定，不影响采集范围。'],
+  'script-lib': ['脚本库', [
+    ['脚本', 'marketing-e2e-v3.2.1'],
+    ['页面', '46 个 · 已绑定 46 个'],
+    ['状态', '启用'],
+    ['被引用', '3 个任务 · 7 轮']
+  ], '脚本资产归测试资产（P06-10），本页只维护兼容侧的页面绑定。'],
+  'capture-start': ['发起页面采集', [
+    ['页面范围', '全部 46 页 / 指定 12 页'],
+    ['两侧环境', '非国产基线 B0 · 国产目标 T'],
+    ['采集内容', '截图、DOM、接口样本（按 trace）'],
+    ['稳定化', '等字体、冻结动画、钉时间']
+  ], '一次采集两侧同时执行；失败侧可单独重跑。'],
+  'baseline-edit': ['页面基线', [
+    ['基线', 'BL-2026-011 · 第 1 轮'],
+    ['环境指纹', '麒麟 V10 SP3 / 奇安信 132 / 1920×1080'],
+    ['内容', '截图 46 · DOM 46 · 字体清单'],
+    ['状态', '启用（可跨任务选用）']
+  ], '停用后不再被新任务选用，历史比对结果保留引用。'],
+  'mark-incomparable': ['标记不可比', [
+    ['页面', '合同打印 · /contract/print'],
+    ['原因', '仅目标侧采集成功（基线侧登录态失效）'],
+    ['处理', '不计通过率、不计缺陷，列入未验证']
+  ], '不可比页在报告中单列，不默认通过。'],
+  'diff-review': ['复核差异结论并定级', [
+    ['差异项', 'DIF-0031 · P-ORDER-LIST 订单列表 / 操作列错位'],
+    ['度量', '差异率 0.42%（阈值 0.1%）· SSIM 0.973 · ΔE 2.1'],
+    ['定级', '阻断（确认后强制生成问题单）/ 严重 / 一般'],
+    ['复核结论', '确认（转问题单）/ 驳回（非缺陷，下轮可回看）'],
+    ['复核人 / 时间', '陈可 / 11-17 20:36']
+  ], '差异状态 pending → confirmed / dismissed；驳回项不计入通过率与缺陷数，确认且为阻断级时生成问题单。'],
+  'evidence-pack': ['导出证据包', [
+    ['范围', '当前报告 / 选中差异项'],
+    ['内容', '截图、DOM、诊断结论、度量数据'],
+    ['格式', 'ZIP（附 manifest.json）']
+  ], '证据包与报告版本绑定，导出后仍可回溯。'],
+  'field-map': ['字段映射', [
+    ['表', 'TB-CUST'],
+    ['主键', 'CUST_ID'],
+    ['比对字段', 'CUST_NAME、ADDR、REMARK'],
+    ['类型/编码', 'VARCHAR2 → VARCHAR；UTF-8 → GB18030 声明']
+  ], '映射变更只影响后续比对，历史结果保留原映射版本。'],
+  'api-sample': ['接口采样规则', [
+    ['范围', '/order/**、/contract/**'],
+    ['采样', '按 trace 全量保存请求与响应'],
+    ['保留字段', 'header charset、状态码、耗时、traceId'],
+    ['上限', '单轮 5,000 条']
+  ], '超出上限按用例优先级抽样，缺口在报告中披露。'],
+  'data-status': ['数据比对任务', [
+    ['批次', 'DCP-2026-0007'],
+    ['进度', '表级完成 · 接口 82% · 追踪 2/3 节点'],
+    ['失败原因', 'node-03 未装 APM 工具']
+  ], '未覆盖层在报告中标“该层未覆盖”。'],
+  'perf-freeze': ['冻结性能场景', [
+    ['场景', 'PF-005 · 订单提交'],
+    ['并发梯度', '50 / 100 / 200'],
+    ['数据量', '128 万行'],
+    ['采样窗口', '10 min · 取中位数']
+  ], '冻结后本轮不可改；需调整则新建冻结版本。'],
+  'perf-threshold': ['性能阈值与准入', [
+    ['ΔP95', '≤ 20%'],
+    ['ΔTPS', '≥ -10%'],
+    ['错误率', '≤ 0.1%'],
+    ['不可比判定', '数据量/并发/窗口任一不一致即不可比']
+  ], '阈值版本化，历史判定引用原版本。'],
+  'perf-repressure': ['发起复压', [
+    ['原因', 'P99 越界疑与跨 NUMA 调度有关'],
+    ['调整', '绑核 + 关闭透明大页'],
+    ['环境', '目标 T · 麒麟 V10 / 鲲鹏'],
+    ['生成', '新对照批次，不覆盖原结果']
+  ], '复压前保留原批次；结论按新批次判定。'],
+  'sample-detail': ['指标采样明细', [
+    ['指标', 'P99 响应时间'],
+    ['窗口', '200 并发 · 10 min'],
+    ['采样点', '60 个 · 取中位数'],
+    ['异常点', '第 41—44 分钟出现长尾']
+  ], '只展示采样与统计口径，不改变判定。'],
+  'freeze-version': ['场景冻结版本', [
+    ['版本', 'PFZ-005-v3'],
+    ['冻结时间', '11-17 09:40'],
+    ['引用', '第 2 轮 · 3 个批次']
+  ], '冻结版本被引用后不可修改，只能新建。'],
+  'exit-rule': ['准出规则', [
+    ['阻断级缺陷', '= 0'],
+    ['严重级修复率', '100% 或书面接受'],
+    ['用例通过率', '≥ 95%（分母不含未执行）'],
+    ['性能阈值', '关键场景不通过 = 0'],
+    ['未验证项', '必须披露，不计入分母']
+  ], '规则版本化；本轮核对引用 v3。'],
+  'unverified-add': ['登记未验证项', [
+    ['项', '龙芯 LoongArch 环境未就绪'],
+    ['原因', '环境未交付'],
+    ['责任方', '基础设施组'],
+    ['影响', '部署风险未覆盖该架构'],
+    ['处理', '列入未验证，不计通过率分母']
+  ], '未验证项必须在报告中披露，不得写成“不支持”。'],
+  'rectify-add': ['登记整改落实', [
+    ['关联', 'RSK-2026-011 / DIF-0031'],
+    ['措施', '升级报表引擎 6.0（提供 aarch64）'],
+    ['责任人 / 期限', '王工 / 11-25'],
+    ['状态', '整改中']
+  ], '状态变更留痕；超期在进度视图中标红。'],
+  'retest': ['发起整改复测', [
+    ['目标版本', 'V2.4.3'],
+    ['范围', '合同打印分页、操作列错位'],
+    ['环境', '国产目标 · 麒麟 V10'],
+    ['结论', '待执行']
+  ], '复测结论回写整改台账，并计入下一轮结果。']
+};
+function drawer(key){
+  const d = DR[key];
+  if (!d) return;
+  document.getElementById('mt').textContent = d[0];
+  document.getElementById('mb').innerHTML =
+    `<div class="frm">` + d[1].map(x => `<label>${x[0]}</label><div class="in">${x[1]}</div>`).join('') + `</div>` +
+    (d[2] ? `<div class="dnote">${d[2]}</div>` : '');
+  document.getElementById('modal').classList.add('on');
+}
+document.addEventListener('click', e => {
+  const op = e.target.closest('[data-drawer]');
+  if (op) { e.preventDefault(); drawer(op.dataset.drawer); return; }
+  if (e.target.closest('[data-close]')) { document.getElementById('modal').classList.remove('on'); return; }
+  if (e.target.id === 'modal') { document.getElementById('modal').classList.remove('on'); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modal').classList.remove('on'); });
+
+/* ---------------------------------------------------------------
+   V6-16 替换候选库与方案
+   --------------------------------------------------------------- */
+SCREENS.v416 = {
+  tab: '部署风险分析', title: '替换候选库与方案', name: '替换候选',
+  act: `<button class="btn" data-drawer="candidate-compare">候选对比</button><button class="btn" data-drawer="candidate-edit">新增候选</button><button class="btn pri">${ico('check', 13)}确认替换方案</button>`,
+  ctx: ctx([
+    {k: '范围', v: '示例调度系统 V2.4.2 · 麒麟 V10 SP3 / 鲲鹏'},
+    {k: '候选', v: '12 条 · 已实测 6 条'},
+    {k: '方案', v: '4 条已确认 · 2 条待确认'}
+  ], '按制品查看替换建议'),
+  body: () => kpis([
+    {l: '候选总数', v: 12, s: '覆盖 6 类中间件'},
+    {l: '实测可切换', v: 6, s: '实测优先于厂商声明'},
+    {l: '需适配', v: 4, s: '待改依赖库已列'},
+    {l: '不可替换', v: 2, s: '私有协议 / 无国产介质', cls: 'bad'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('替换候选', '12 条 · 厂商声明与实测结论分列', table([
+        {t: '现网中间件', w: '14%'}, {t: '国产候选', w: '20%'}, {t: '四类判据', w: '16%'}, {t: '客户端库 / 驱动', w: '19%'}, {t: '档位', w: '13%'}, {t: '来源', w: '10%'}, {t: '操作', w: '8%'}
+      ], [
+        ['Oracle 19c', '达梦 DM8 / 金仓 KES', '协议 · API · 驱动 · 格式', 'ojdbc8 → DmJdbcDriver', P('适配替换', 'warn'), '厂商声明 + 实测', L('确认')],
+        ['WebLogic 12c', 'TongWeb 7 / InforSuite V10', 'Servlet · JNDI', 'weblogic.jar（私有 API）', P('重构替换', 'bad'), '厂商声明', L('确认')],
+        ['IBM MQ', 'TongLINK/Q / RocketMQ', 'JMS · 自有协议', 'com.ibm.mq（私有）', P('需实测', 'warn'), '认证证书', L('确认')],
+        ['Redis 6', 'Tair / Tendis', 'RESP 线协议', 'jedis / lettuce', P('直接替换', 'ok'), '实测', L('确认')]
+      ], {cls: 'xs', sel: 0}), {tight: true, pager: pg('第 1—4 条，共 12 条', 1)})}
+    </div>
+    <div class="col">
+      ${card('方案 · 达梦 DM8 替换 Oracle 19c', '待确认', `<dl class="kv" style="grid-template-columns:78px 1fr;row-gap:6px">
+        <dt>适用制品</dt><dd>marketing-web.war · v2.4.2</dd>
+        <dt>四类判据</dt><dd>协议 一致 · API 98% 兼容 · 驱动需替换 · 数据格式 一致</dd>
+        <dt>待改依赖</dt><dd>3 处连接配置、1 个序列取值函数</dd>
+        <dt>验证用例</dt><dd>TC-ORDER-012 / 018 / 025</dd>
+        <dt>实测结论</dt><dd>${P('可切换', 'ok')} 200 并发下 P95 持平</dd>
+        <dt>确认人</dt><dd>王工 · 2026-11-18</dd>
+      </dl>
+      <div style="border-top:1px solid var(--line2);margin-top:10px;padding-top:9px;display:flex;align-items:center;gap:8px">
+        <span class="mini">方案确认后写入报告与整改清单</span>
+        <span style="margin-left:auto"><button class="btn sm pri" data-drawer="plan-confirm">确认方案</button></span>
+      </div>`, {tight: true})}
+    </div>
+  </div>
+  <div class="mt">${card('同一中间件的多候选对比', '达梦 DM8 × 金仓 KES', table([
+    {t: '判据', w: '22%'}, {t: '达梦 DM8', w: '26%'}, {t: '金仓 KES', w: '26%'}, {t: '结论', w: '26%'}
+  ], [
+    ['协议兼容', 'Oracle 模式兼容', 'Oracle 模式兼容', P('可比', 'ok')],
+    ['API 覆盖', '2 处私有 API 需改', '1 处私有 API 需改', P('KES 略优', 'warn')],
+    ['客户端库', 'DmJdbcDriver', 'kingbase8', P('均可替换', 'ok')],
+    ['数据格式', 'NUMBER/DATE 一致', 'NUMBER/DATE 一致', P('可比', 'ok')],
+    ['实测结论', 'P95 持平', '未实测', P('DM8 优先', 'ok')]
+  ], {cls: 'xs'}), {tight: true, ops: L('导出对比结论')})}</div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-17 整改与复测
+   --------------------------------------------------------------- */
+SCREENS.v417 = {
+  tab: '报告与准出', title: '整改与复测', name: '整改',
+  act: `<button class="btn">导出整改清单</button><button class="btn" data-drawer="retest">发起复测</button><button class="btn pri" data-drawer="rectify-add">${ico('plus', 13)}登记整改</button>`,
+  ctx: ctx([
+    {k: '轮次', v: '第 2 轮 · 国产'},
+    {k: '整改项', v: '14 项（阻断 1 · 严重 5 · 一般 8）'},
+    {k: '超期', v: '3 项'}
+  ], '查看问题台账'),
+  body: () => kpis([
+    {l: '待整改', v: 6, s: '含阻断 1', cls: 'bad'},
+    {l: '整改中', v: 4, s: '2 项临近期限', cls: 'warn'},
+    {l: '已修复待复测', v: 3, s: '第 3 轮统一复测'},
+    {l: '已接受', v: 1, s: '书面接受，计入结论'}
+  ]) + `<div class="g21">
+    <div class="col">
+      ${card('整改台账', '共 14 条 · 当前显示 5 条', table([
+        {t: '来源', w: '11%'}, {t: '问题', w: '26%'}, {t: '等级', w: '11%'}, {t: '措施', w: '19%'}, {t: '责任人 / 期限', w: '15%'}, {t: '状态', w: '10%'}, {t: '操作', w: '8%'}
+      ], [
+        ['风险', TWO('RSK-2026-011', '报表引擎 native'), P('阻断', 'bad'), '升级 6.0 / 替换引擎', '王工 · 11-25', P('整改中', 'warn'), L('复测')],
+        ['差异', TWO('DIF-0031', '合同打印分页'), P('阻断', 'bad'), '打印控件替换', '李工 · 11-22', P('待整改', 'bad'), L('登记')],
+        ['差异', TWO('DIF-0044', '操作列错位'), P('严重', 'warn'), '表格 fixed 布局', '陈工 · 11-20', P('已修复', 'ok'), L('复测')],
+        ['数据', TWO('DAT-0012', 'CUST_NAME 截断'), P('严重', 'warn'), '字段扩长 + 迁移', '赵工 · 11-28', P('整改中', 'warn'), L('复测')],
+        ['性能', TWO('PERF-003', 'P99 越界'), P('一般', 'mute'), '绑核后复压', '王工 · 11-24', P('已接受', 'mute'), L('查看')]
+      ], {cls: 'xs'}), {tight: true, pager: pg('第 1—5 条，共 14 条', 1)})}
+    </div>
+    <div class="col">
+      ${card('收敛趋势', '按轮次', `<div style="padding-top:4px">
+        ${barrow('第 1 轮 差异 43', 43, 'bad', 50)}
+        ${barrow('第 2 轮 差异 31', 31, 'warn', 50)}
+        ${barrow('第 2 轮 阻断 1', 1, 'bad', 10)}
+        <div class="mini" style="margin-top:6px">差异 −12、阻断 −2；仍有 6 项待整改，第 3 轮复测后重新计分。</div>
+      </div>`)}
+      ${card('复测记录', '最近 3 次', `<div class="list">
+        ${[['RT-2026-004 · 11-18', '合同打印分页 · 未通过', 'bad'], ['RT-2026-003 · 11-18', '操作列错位 · 通过', 'ok'], ['RT-2026-002 · 11-17', 'CUST_NAME 截断 · 待复测', 'warn']].map(x =>
+          `<div class="li"><div><div class="nm">${x[0]}</div><div class="sb">${x[1]}</div></div><div class="ct">${P(x[1].split(' · ')[1], x[2])}</div></div>`).join('')}
+      </div>`, {tight: true})}
+    </div>
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-18 准出与未验证项
+   --------------------------------------------------------------- */
+SCREENS.v418 = {
+  tab: '报告与准出', title: '准出与未验证项', name: '准出',
+  act: `<button class="btn" data-drawer="exit-rule">配置准出规则</button><button class="btn" data-drawer="unverified-add">登记未验证项</button><button class="btn pri">${ico('check', 13)}核对准出</button>`,
+  ctx: ctx([
+    {k: '轮次', v: '第 2 轮 · 国产'},
+    {k: '规则', v: 'EXIT-RULE v3'},
+    {k: '结论', v: '有条件通过'}
+  ], '查看规则版本'),
+  body: () => kpis([
+    {l: '阻断未清', v: 1, s: '合同打印分页', cls: 'bad'},
+    {l: '严重未修', v: 2, s: '4 项中 2 项已修复', cls: 'warn'},
+    {l: '用例通过率', v: '96.4%', s: '分母不含未执行'},
+    {l: '未验证项', v: 6, s: '不得写成「不支持」', cls: 'warn'}
+  ]) + `<div class="g11">
+    ${card('准出条件核对', '6 项中 3 项未满足', `<table class="t c xs"><thead><tr><th style="width:24%">条件</th><th style="width:20%">要求</th><th style="width:34%">实际</th><th style="width:22%">结论</th></tr></thead><tbody>
+      <tr><td>P0 组合执行覆盖</td><td>100%</td><td>4 / 4 已执行</td><td>${P('满足', 'ok')}</td></tr>
+      <tr><td>阻断级缺陷</td><td>= 0</td><td>1 项（合同打印分页）</td><td>${P('不满足', 'bad')}</td></tr>
+      <tr><td>严重级修复率</td><td>100% 或书面接受</td><td>4 项中 2 项已修复、1 项书面接受</td><td>${P('不满足', 'bad')}</td></tr>
+      <tr><td>用例通过率</td><td>≥ 95%</td><td>96.4%（分母不含未执行）</td><td>${P('满足', 'ok')}</td></tr>
+      <tr><td>性能关键场景</td><td>不通过 = 0</td><td>3 通过 · 1 待复压</td><td>${P('待复压', 'warn')}</td></tr>
+      <tr><td>未验证项披露</td><td>逐项列明</td><td>6 项已列明</td><td>${P('满足', 'ok')}</td></tr>
+    </tbody></table>`)}
+    ${card('未验证项', '6 项 · 必须披露', `<div class="list">
+      ${[
+        ['① 龙芯 LoongArch 环境未就绪', '环境未交付 · 基础设施组', '部署风险未覆盖该架构'],
+        ['② 国密双证书链路未接通', '链路未开通 · 集成组', '国密场景未验证'],
+        ['③ 数据追踪级 node-03 未装 APM 工具', 'APM 工具未安装 · 平台组', '追踪级未覆盖'],
+        ['④ 打印控件替换方案未定', '方案待确认 · 开发组', '浏览器打印分页未验证'],
+        ['⑤ GB18030 字符集分支未执行', '分支未部署 · 开发组', '字符集未覆盖'],
+        ['⑥ 性能场景 PF-005 未压测', '环境冲突 · 测试组', '容量结论缺失']
+      ].map(x => `<div class="li"><div><div class="nm">${x[0]}</div><div class="sb">${x[1]} · ${x[2]}</div></div><div class="ct">${P('未验证', 'warn')}</div></div>`).join('')}
+    </div>
+    <div class="mini" style="margin-top:8px;color:#885206">未验证项不计入通过率分母，也不计缺陷；报告中单列，不得写成「不支持」。</div>`, {tight: true})}
+  </div>`
+};
+
+/* ---------------------------------------------------------------
+   V6-15 五态与页面关系
+   --------------------------------------------------------------- */
+SCREENS.v415 = {
+  tabs: false, crumb: '原型说明', title: '五态与页面关系', name: '原型说明', noState: true,
+  act: `<button class="btn">查看设计说明</button><button class="btn pri">${ico('arrow', 13)}返回兼容性测试</button>`,
+  body: () => `<div class="card"><div class="cb" style="padding:11px 18px;display:flex;align-items:center;gap:13px">
+    <span style="font-size:12.5px;color:#7A8DA6;flex:0 0 auto">五态</span>
+    ${[['正常', 'ok', '表格与结论完整'], ['空', 'mute', '说明为什么空'], ['加载', 'info', '骨架占位'], ['失败', 'bad', '给编号与错误码'], ['无权限', 'warn', '不泄露对象内容']].map(x =>
+      `<span style="display:flex;align-items:center;gap:6px"><span class="pill ${x[1]}">${x[0]}</span><span class="mini">${x[2]}</span></span>`).join('<span style="color:#D6E1F0">|</span>')}
+    <span class="mini" style="margin-left:auto">每页可切换，均有恢复动作；空态说明下一步</span>
+  </div></div>
+  <div class="mt">${card('页面与入出口', '18 页 · 6 个功能模块', table([
+    {t: '图号', w: '8%'}, {t: '页面', w: '19%'}, {t: '所属分组', w: '13%'}, {t: '入口', w: '24%'}, {t: '出口 / 可下钻', w: '36%'}
+  ], [
+    ['V6-01', '兼容性测试概览', '总览', '专业测试导航 · 任务中心', '新建任务 · 任务详情 · 结果分析报告'],
+    ['V6-02', '新建兼容测试任务', '任务与编排', '概览「新建兼容测试」', '复制历史任务 · 修改配置 · 创建并启动'],
+    ['V6-03', '执行编排与进度', '任务与编排', '概览任务行 · 任务中心', '执行单元明细 · 暂停重试 · 部署 / 浏览器 / 数据 / 性能各模块'],
+    ['V6-04', '制品上传与扫描', '部署风险分析', '任务详情 → U1 部署单元', '切换批次 · 替换制品 · 扫描结果'],
+    ['V6-05', '扫描结果', '部署风险分析', '制品上传完成 · 风险清单「看依据」', '修正事实 · 导出事实清单 · 源文件与规则命中'],
+    ['V6-06', '风险清单与部署路径', '部署风险分析', '扫描结果 · 任务详情', '复核风险点 · 规则冲突检查 · 替换建议 · 转问题单'],
+    ['V6-07', '风险库与替换库', '部署风险分析', '风险清单下钻 · 测试资产', '修订/停用规则 · 校验证书 · 导入认证与测评 · 版本历史'],
+    ['V6-08', '替换候选库与方案', '部署风险分析', '风险库替换库 · 风险清单「按制品查看」', '候选对比 · 确认方案 · 按制品查看替换建议'],
+    ['V6-09', '页面遍历脚本', '浏览器比对', '任务详情 → U4 浏览器比对', '关键区绑定 · 脚本库 · 截图比对工作台'],
+    ['V6-10', '截图比对工作台', '浏览器比对', '脚本覆盖页面 · 执行单元 U4', '发起采集 · 页面基线 · 标记不可比 · 转问题单'],
+    ['V6-11', '浏览器比对报告', '浏览器比对', '比对工作台 · 任务详情', '复核差异结论 · 证据包 · 发布版本 · 返回比对工作台'],
+    ['V6-12', '数据接入与比对配置', '数据比对', '任务详情 → U6 数据比对', '字段映射 · 接口采样 · 比对状态 · 数据差异明细'],
+    ['V6-13', '数据差异明细', '数据比对', '数据接入配置 · 任务详情', '导出差异清单 · 生成数据兼容报告 · 证据'],
+    ['V6-14', '性能比对', '性能比对', '任务详情 → U7 性能比对', '冻结场景 · 阈值与准入 · 发起复压 · 采样明细 · 报告与准出'],
+    ['V6-15', '报告与准出', '报告与准出', '任务详情 · 报告中心', '登记整改 · 登记未验证 · 发起复测 · 结果版本'],
+    ['V6-16', '整改与复测', '报告与准出', '风险清单「修复进度」· 报告与准出', '登记整改 · 发起复测 · 导出整改清单'],
+    ['V6-17', '准出与未验证项', '报告与准出', '报告与准出「核对准出」· 准出规则', '配置规则 · 登记未验证 · 核对准出'],
+    ['V6-18', '五态与页面关系', '原型说明', '本册说明页', '返回兼容性测试']
+  ], {cls: 'xxs'}), {tight: true})}</div>`
+};
+
+function render(){
+  const s = SCREENS[state.id] || SCREENS.v401;
+  const body = state.st === 'normal' || s.noState ? s.body() : stateBlock(state.st, s.name || s.title);
+  const o = Object.assign({}, s, {body});
+  if (state.st === 'noperm') o.ctx = '';   // 无权限不泄露被测系统与版本
+  document.getElementById('page').innerHTML = page(o);
+  window.scrollTo(0, 0);
+}
+
+/* ================= 启动 ================= */
+const _h = location.hash || '#v401';
+const _flags = _h.split('!').slice(1);
+const state = {id: _h.replace('#', '').split('!')[0], st: ['empty', 'loading', 'error', 'noperm'].find(f => _flags.indexOf(f) > -1) || 'normal'};
+if (_flags.indexOf('shot') > -1) document.body.classList.add('shot');
+renderNav();
+render();
+window.addEventListener('hashchange', () => { state.id = (location.hash || '#v401').replace('#', '').split('!')[0]; render(); });
+function toast(msg){
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove('on'), 2200);
+}
+const TAB_GO = {'总览': 'v401', '任务与编排': 'v402', '部署风险分析': 'v404', '浏览器比对': 'v408', '数据比对': 'v411', '性能比对': 'v413', '报告与准出': 'v414'};
+document.getElementById('nav').addEventListener('click', e => {
+  const it = e.target.closest('.navitem');
+  if (!it) return;
+  const name = it.textContent.trim();
+  if (name === '专业测试') { location.hash = '#v401'; }
+  else if (name === '任务中心' || name === '工作台') { location.hash = '#v401'; }
+  else { toast('该入口不在本册原型范围内：融合版 V1.1 已覆盖，本册只画「专业测试 · 兼容性测试」'); }
+});
+document.getElementById('page').addEventListener('click', e => {
+  const tb = e.target.closest('.tab');
+  if (tb) { const id = TAB_GO[tb.textContent.trim()]; if (id) location.hash = '#' + id; return; }
+  const go = e.target.closest('[data-go]');
+  if (go) { location.hash = '#' + go.dataset.go; return; }
+});
+document.getElementById('demo').addEventListener('click', e => {
+  const b = e.target.closest('button[data-st]');
+  if (!b) return;
+  [...document.querySelectorAll('#demo button')].forEach(x => x.classList.toggle('on', x === b));
+  state.st = b.dataset.st;
+  render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "idempotencyKeyApplied": true,
+  "firstStatus": 201,
+  "retryStatus": 200,
+  "sameRunId": true,
+  "runId": "15fddb9a-3b2c-4c09-b141-4fadb4ceea05",
+  "runStatus": "passed",
+  "concurrentSameKeyCollapsed": true,
+  "invalidKeyStatus": 400
+}

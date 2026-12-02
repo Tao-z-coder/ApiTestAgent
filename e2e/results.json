@@ -1,0 +1,293 @@
+{
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "blocked": 0
+  },
+  "results": [
+    {
+      "name": "page_and_api",
+      "status": "PASS",
+      "detail": "HTML and metrics 200"
+    },
+    {
+      "name": "url_import_and_parameters",
+      "status": "PASS",
+      "detail": "2 operations, path integer parameter recognized"
+    },
+    {
+      "name": "file_upload_and_parse",
+      "status": "PASS",
+      "detail": "0a9399e1-cd1a-49a1-88e5-670dbfebaa27.json"
+    },
+    {
+      "name": "yaml_swagger_upload",
+      "status": "PASS",
+      "detail": "Swagger 2 YAML parsed"
+    },
+    {
+      "name": "invalid_schema_inputs",
+      "status": "PASS",
+      "detail": "invalid file 400, invalid scheme 400, target 404 mapped to 502"
+    },
+    {
+      "name": "upload_size_boundary",
+      "status": "PASS",
+      "detail": "5 MiB + 1 byte rejected with HTTP 413"
+    },
+    {
+      "name": "plan_and_run_validation",
+      "status": "PASS",
+      "detail": "validation 400, unknown plan 404"
+    },
+    {
+      "name": "plan_create_read_update_delete",
+      "status": "PASS",
+      "detail": "df481727-abab-4bc3-a764-c7e3b70be0fc"
+    },
+    {
+      "name": "file_run_report_and_download",
+      "status": "PASS",
+      "detail": "run=0aa2b455-4f0d-491d-8c4f-b6b3a3c45e8e status=passed stats={'total': 2, 'passed': 2, 'failed': 0, 'error': 0, 'skipped': 0} transitions=['queued', 'running', 'running', 'running', 'running', 'running', 'passed']"
+    },
+    {
+      "name": "server_error_detection_and_details",
+      "status": "PASS",
+      "detail": "run=5a0ed2fd-f459-444c-85c2-84860fd24946 status=failed caseId=ofnuRq"
+    },
+    {
+      "name": "reproduction_request",
+      "status": "PASS",
+      "detail": "HTTP target returned 500 with response body; file URL rejected"
+    },
+    {
+      "name": "configured_auth_header",
+      "status": "PASS",
+      "detail": "run=cbb80f94-78a6-4f6b-8c68-40219be7f8ce passed=1"
+    },
+    {
+      "name": "missing_auth_handling",
+      "status": "PASS",
+      "detail": "run=47314807-48ac-4e35-bf2c-cadf5a819525 status=failed"
+    },
+    {
+      "name": "target_timeout_handling",
+      "status": "PASS",
+      "detail": "run=9dbe5cfc-c526-4a1b-93f5-5de5d20b742f status=error transitions=['queued', 'running', 'running', 'running', 'running', 'running', 'error']"
+    },
+    {
+      "name": "unreachable_target_handling",
+      "status": "PASS",
+      "detail": "run=58928563-e6ef-4764-be2b-2efd0d1c12b2 status=error"
+    },
+    {
+      "name": "coverage_fuzzing_and_boundary_inputs",
+      "status": "PASS",
+      "detail": "run=c5f37c15-2b56-46b8-b5c5-f81338a24264 status=failed HTTP requests=8 varied paths=4"
+    },
+    {
+      "name": "concurrent_execution",
+      "status": "PASS",
+      "detail": "independent runs c39765a9-9780-433a-ba91-c914087c9f10 and 7a86d245-5696-4034-88ba-2d387a3f4174"
+    },
+    {
+      "name": "metrics_and_missing_run",
+      "status": "PASS",
+      "detail": "{'totalPlans': 82, 'totalRuns': 101, 'totalTests': 176, 'totalFailures': 71, 'totalErrors': 1, 'avgDurationSeconds': 4.821653465346534, 'trend': [{'date': '2026-11-09', 'runs': 54, 'failures': 31}, {'date': '2026-11-10', 'runs': 47, 'failures': 41}]}"
+    }
+  ],
+  "evidence": {
+    "urlOperations": [
+      {
+        "path": "/items/{id}",
+        "method": "GET",
+        "operationId": "getItem",
+        "summary": "Read item",
+        "description": null,
+        "tags": [
+          "items"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": null
+          }
+        ],
+        "requestBodyRequired": false
+      },
+      {
+        "path": "/echo",
+        "method": "POST",
+        "operationId": "echoValue",
+        "summary": "Echo value",
+        "description": null,
+        "tags": [
+          "items"
+        ],
+        "parameters": [],
+        "requestBodyRequired": true
+      }
+    ],
+    "fileId": "0a9399e1-cd1a-49a1-88e5-670dbfebaa27.json",
+    "passRun": {
+      "runId": "0aa2b455-4f0d-491d-8c4f-b6b3a3c45e8e",
+      "planId": "6a481108-0b6b-470d-beb9-ce9713493cd7",
+      "seen": [
+        "queued",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "passed"
+      ],
+      "stats": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "caseCount": 2
+    },
+    "failureRun": {
+      "runId": "5a0ed2fd-f459-444c-85c2-84860fd24946",
+      "planId": "caa7acd5-6fa8-411f-8406-a96818aebeb2",
+      "seen": [
+        "queued",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "failed"
+      ],
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "failureMessage": "1. Test Case ID: ofnuRq\n\n- ST101 Server error\n\n- ST103 Undocumented status code\n\n    Received: 500\n    Documented: 200, 400\n\n[500] Internal Server Error:\n\n    `{\"error\": \"deliberate fixture failure\"}`\n\nReproduce with:\n\n    curl -X GET http://127.0.0.1:19090/buggy/3"
+    },
+    "authRun": {
+      "runId": "cbb80f94-78a6-4f6b-8c68-40219be7f8ce",
+      "stats": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "missingAuthRun": {
+      "runId": "47314807-48ac-4e35-bf2c-cadf5a819525",
+      "seen": [
+        "queued",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "failed"
+      ],
+      "status": "failed"
+    },
+    "timeoutRun": {
+      "runId": "9dbe5cfc-c526-4a1b-93f5-5de5d20b742f",
+      "seen": [
+        "queued",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "error"
+      ],
+      "status": "error",
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 0,
+        "error": 0,
+        "skipped": 1
+      }
+    },
+    "badTargetRun": {
+      "runId": "58928563-e6ef-4764-be2b-2efd0d1c12b2",
+      "seen": [
+        "queued",
+        "running",
+        "running",
+        "running",
+        "error"
+      ],
+      "status": "error"
+    },
+    "fuzzRun": {
+      "runId": "c5f37c15-2b56-46b8-b5c5-f81338a24264",
+      "status": "failed",
+      "seen": [
+        "queued",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "running",
+        "failed"
+      ],
+      "newTargetRequests": 8,
+      "paths": [
+        "/items/-75515515582",
+        "/items/1",
+        "/items/429",
+        "/items/5"
+      ],
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    "concurrentRuns": [
+      "c39765a9-9780-433a-ba91-c914087c9f10",
+      "7a86d245-5696-4034-88ba-2d387a3f4174"
+    ],
+    "finalMetrics": {
+      "totalPlans": 82,
+      "totalRuns": 101,
+      "totalTests": 176,
+      "totalFailures": 71,
+      "totalErrors": 1,
+      "avgDurationSeconds": 4.821653465346534,
+      "trend": [
+        {
+          "date": "2026-11-09",
+          "runs": 54,
+          "failures": 31
+        },
+        {
+          "date": "2026-11-10",
+          "runs": 47,
+          "failures": 41
+        }
+      ]
+    },
+    "targetRequestCount": 472,
+    "targetMethods": [
+      "GET",
+      "POST"
+    ]
+  }
+}

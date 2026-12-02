@@ -1,0 +1,18 @@
+[Unit]
+Description=Local API target for API fuzz test platform E2E evidence
+After=network.target
+
+[Service]
+Type=simple
+User=apitest
+Group=apitest
+WorkingDirectory=/data/Apitest/e2e
+ExecStart=/usr/bin/python3 -u /data/Apitest/e2e/fixture_api.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data/Apitest/e2e
+
+[Install]
+WantedBy=multi-user.target

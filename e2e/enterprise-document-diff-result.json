@@ -1,0 +1,10 @@
+{
+  "projectId": "3a3bb8bd-8131-45b3-a918-01eb16752d52",
+  "beforeId": "89420dbb-588e-47e8-807e-eef0dbb1342c",
+  "afterId": "c326cd25-4cb5-4d9a-9222-57a8f78b3c9f",
+  "expected": {
+    "added": 1,
+    "modified": 1,
+    "removed": 1
+  }
+}

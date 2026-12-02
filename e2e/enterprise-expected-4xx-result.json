@@ -1,0 +1,23 @@
+{
+  "planId": "aa43aaec-af34-4550-b938-cf138f733104",
+  "runId": "338879ce-7bd6-42f6-8c72-1a5805086602",
+  "status": "passed",
+  "generatedCases": 8,
+  "operationStats": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "invalidInputPathsReturningDocumented400": [
+    "/items/8189065967060",
+    "/items/219",
+    "/items/null",
+    "/items/-19522383",
+    "/items/%C2%B1",
+    "/items/-449415659",
+    "/items/1951966783109",
+    "/items/129294"
+  ]
+}

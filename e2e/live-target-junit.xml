@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="0" skipped="0" tests="5" time="21.533059">
+  <testsuite name="schemathesis" hostname="vm-0-10-ubuntu" errors="0" failures="0" skipped="0" tests="5" time="21.533059">
+    <testcase name="GET /api/v1/travelservice/routes/{tripId}" time="5.774799" />
+    <testcase name="GET /api/v1/travelservice/train_types/{tripId}" time="5.163973" />
+    <testcase name="GET /api/v1/travelservice/trips" time="3.177806" />
+    <testcase name="GET /api/v1/travelservice/trips/{tripId}" time="4.171064" />
+    <testcase name="GET /api/v1/travelservice/welcome" time="3.245417" />
+  </testsuite>
+</testsuites>

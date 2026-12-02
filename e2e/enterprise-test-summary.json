@@ -1,0 +1,14 @@
+{
+  "scenarios": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0,
+    "blocked": 0
+  },
+  "junit": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

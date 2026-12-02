@@ -1,0 +1,30 @@
+{
+  "planId": "ad86f47e-7f97-4fb0-aab8-ad6e798eeab7",
+  "runId": "95aade73-c3d5-4eec-9c1b-d67fd9536a28",
+  "status": "failed",
+  "selectedOperations": 5,
+  "generatedHttpCases": 21,
+  "failingOperationCases": 5,
+  "uniqueFailures": 10,
+  "junitStats": {
+    "total": 5,
+    "passed": 0,
+    "failed": 5,
+    "error": 0,
+    "skipped": 0
+  },
+  "failureTypes": [
+    "ST101 Server error",
+    "ST204 Wrong response to undeclared method"
+  ],
+  "sampleCaseIds": [
+    "9X2lgC",
+    "WasO0U",
+    "fSFCjR",
+    "aFc2Uf",
+    "0OFv7u"
+  ],
+  "authConfiguredDuringRun": true,
+  "authRemovedAfterRun": true,
+  "reportFilesChecked": 28
+}

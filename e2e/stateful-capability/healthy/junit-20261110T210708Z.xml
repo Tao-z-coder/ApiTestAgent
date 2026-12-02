@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="0" skipped="0" tests="1" time="9.681732">
+  <testsuite name="schemathesis" hostname="vm-0-10-ubuntu" errors="0" failures="0" skipped="0" tests="1" time="9.681732">
+    <testcase name="Stateful tests" time="9.681732" />
+  </testsuite>
+</testsuites>

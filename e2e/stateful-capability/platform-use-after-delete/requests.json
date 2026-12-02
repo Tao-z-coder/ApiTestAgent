@@ -1,0 +1,17 @@
+[
+  {
+    "method": "POST",
+    "id": 1,
+    "status": 201
+  },
+  {
+    "method": "DELETE",
+    "id": 1,
+    "status": 204
+  },
+  {
+    "method": "GET",
+    "id": 1,
+    "status": 200
+  }
+]

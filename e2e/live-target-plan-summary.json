@@ -1,0 +1,25 @@
+{
+  "planId": "201b4add-adca-44e7-9ffb-f450196a9c97",
+  "name": "TrainTicket 旅行服务只读模糊测试 · 2026-11-10",
+  "schema": "http://116.63.51.45:30001/v2/api-docs",
+  "baseUrl": "http://116.63.51.45:30001",
+  "selectedOperationIds": [
+    "homeUsingGET",
+    "queryAllUsingGET",
+    "retrieveUsingGET",
+    "getRouteByTripIdUsingGET",
+    "getTrainTypeByTripIdUsingGET"
+  ],
+  "authHeaderConfigured": false,
+  "workerCount": 1,
+  "rateLimit": "3/s",
+  "maxExamples": 5,
+  "phases": [
+    "examples",
+    "coverage",
+    "fuzzing"
+  ],
+  "authHeaderConfiguredDuringRun": true,
+  "authHeaderRemovedAfterTest": true,
+  "runId": "06efc56d-0296-4c02-a3ac-b54282d56050"
+}

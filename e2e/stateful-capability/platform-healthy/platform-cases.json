@@ -1,0 +1,17 @@
+[
+  {
+    "id": "c76e3dc5-9fc3-334d-8f39-62dc0f7620a8",
+    "operationId": "",
+    "method": "",
+    "path": "Stateful tests",
+    "status": "passed",
+    "duration": 2.207082,
+    "check": null,
+    "failureMessage": null,
+    "testCaseIds": null,
+    "failures": null,
+    "request": null,
+    "response": null,
+    "curl": null
+  }
+]

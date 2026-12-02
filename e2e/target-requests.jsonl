@@ -1,0 +1,621 @@
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794225534.8660266}
+{"method": "GET", "path": "/", "token": false, "at": 1794225552.1423404}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794225552.1452675}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794225552.2921002}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794225572.4648879}
+{"method": "GET", "path": "/", "token": false, "at": 1794225573.5694168}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794225573.5722582}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794225573.7196138}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794225847.4023411}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794225882.207571}
+{"method": "GET", "path": "/", "token": false, "at": 1794225883.3475072}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794225883.350098}
+{"method": "POST", "path": "/echo", "at": 1794225883.481043}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794225883.508936}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226204.822402}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226204.9325228}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226205.304205}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226290.2453244}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226290.3573625}
+{"method": "GET", "path": "/", "token": false, "at": 1794226292.4707787}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226292.4735963}
+{"method": "POST", "path": "/echo", "at": 1794226292.599061}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226292.6266005}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794226293.8829596}
+{"method": "GET", "path": "/", "token": false, "at": 1794226294.95885}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226294.961339}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226295.0960734}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226295.6146734}
+{"method": "GET", "path": "/openapi-auth.json", "token": true, "at": 1794226296.3830934}
+{"method": "GET", "path": "/", "token": true, "at": 1794226297.4750667}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794226297.4776855}
+{"method": "GET", "path": "/openapi-timeout.json", "token": false, "at": 1794226298.8715553}
+{"method": "GET", "path": "/", "token": false, "at": 1794226300.0494487}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226300.0522776}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226301.3993275}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226301.4285793}
+{"method": "GET", "path": "/", "token": false, "at": 1794226302.5430355}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226302.545776}
+{"method": "GET", "path": "/", "token": false, "at": 1794226302.5784092}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226302.5809336}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226302.6882699}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226302.7195675}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226317.7262895}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226317.7638013}
+{"method": "GET", "path": "/", "token": false, "at": 1794226319.7860332}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226319.7887743}
+{"method": "POST", "path": "/echo", "at": 1794226319.9129822}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226319.941289}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794226321.183071}
+{"method": "GET", "path": "/", "token": false, "at": 1794226322.3322854}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226322.334945}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226322.4788964}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226322.8988717}
+{"method": "GET", "path": "/openapi-auth.json", "token": true, "at": 1794226323.682767}
+{"method": "GET", "path": "/", "token": true, "at": 1794226324.823089}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794226324.8259878}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794226326.316052}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794226326.3220978}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794226326.3251832}
+{"method": "GET", "path": "/openapi-timeout.json", "token": false, "at": 1794226327.7903998}
+{"method": "GET", "path": "/", "token": false, "at": 1794226328.933906}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226328.9366088}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226330.2355635}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226330.2523577}
+{"method": "GET", "path": "/", "token": false, "at": 1794226331.3314588}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226331.3337595}
+{"method": "GET", "path": "/", "token": false, "at": 1794226331.3366916}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226331.338961}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226331.4780526}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226331.4812703}
+{"method": "GET", "path": "/", "token": false, "at": 1794226476.5105433}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226476.5137691}
+{"method": "POST", "path": "/echo", "at": 1794226476.6552997}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226476.6868827}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226518.7935116}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226575.2214327}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226575.256994}
+{"method": "GET", "path": "/", "token": false, "at": 1794226577.2744987}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226577.2771175}
+{"method": "POST", "path": "/echo", "at": 1794226577.4101288}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226577.4378114}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794226578.635992}
+{"method": "GET", "path": "/", "token": false, "at": 1794226579.7321758}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226579.734566}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226579.8800366}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226580.3489778}
+{"method": "GET", "path": "/openapi-auth.json", "token": true, "at": 1794226581.1079423}
+{"method": "GET", "path": "/", "token": true, "at": 1794226582.1946745}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794226582.197211}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794226583.7153554}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794226583.7208703}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794226583.723517}
+{"method": "GET", "path": "/openapi-auth.json", "token": false, "at": 1794226584.8091824}
+{"method": "GET", "path": "/", "token": false, "at": 1794226585.9342105}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226585.9367414}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794226587.3963027}
+{"method": "GET", "path": "/openapi-timeout.json", "token": false, "at": 1794226588.47332}
+{"method": "GET", "path": "/", "token": false, "at": 1794226589.6483083}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226589.650956}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226592.1872725}
+{"method": "GET", "path": "/", "token": false, "at": 1794226593.3000433}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226593.3134239}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226593.507517}
+{"method": "GET", "path": "/items/-75515515582", "token": false, "at": 1794226593.5460927}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226593.5520115}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794226593.5576763}
+{"method": "GET", "path": "/items/429", "token": false, "at": 1794226593.5640152}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226594.6220965}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226594.6496708}
+{"method": "GET", "path": "/", "token": false, "at": 1794226595.758732}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226595.761369}
+{"method": "GET", "path": "/", "token": false, "at": 1794226595.7641244}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226595.7666783}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226595.9052327}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226595.9061325}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226890.30267}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226912.5786767}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226913.5969145}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226915.6247215}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226919.6384661}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226943.010446}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794226990.1100833}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794226990.2135239}
+{"method": "GET", "path": "/", "token": false, "at": 1794226992.3354719}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226992.3381956}
+{"method": "POST", "path": "/echo", "at": 1794226992.4647927}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794226992.4944139}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794226993.8000176}
+{"method": "GET", "path": "/", "token": false, "at": 1794226994.917994}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794226994.9205613}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226995.0580971}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794226995.517105}
+{"method": "GET", "path": "/openapi-auth.json", "token": true, "at": 1794226996.2958477}
+{"method": "GET", "path": "/", "token": true, "at": 1794226997.3785813}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794226997.381145}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794226998.911588}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794226998.9171176}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794226998.919584}
+{"method": "GET", "path": "/openapi-auth.json", "token": false, "at": 1794227000.0142188}
+{"method": "GET", "path": "/", "token": false, "at": 1794227001.1649573}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227001.1677847}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794227002.6899457}
+{"method": "GET", "path": "/openapi-timeout.json", "token": false, "at": 1794227004.1046135}
+{"method": "GET", "path": "/", "token": false, "at": 1794227005.1954315}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227005.1980996}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794227007.8251617}
+{"method": "GET", "path": "/", "token": false, "at": 1794227008.9369898}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227008.939481}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227009.1326146}
+{"method": "GET", "path": "/items/-75515515582", "token": false, "at": 1794227009.1672075}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227009.1732113}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794227009.1786377}
+{"method": "GET", "path": "/items/429", "token": false, "at": 1794227009.1849737}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794227010.2902281}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794227010.3014076}
+{"method": "GET", "path": "/", "token": false, "at": 1794227011.4452972}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227011.447846}
+{"method": "GET", "path": "/", "token": false, "at": 1794227011.4604464}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227011.462961}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227011.6013844}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227011.6044345}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794227050.0842059}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794227051.1172695}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794227053.130929}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794227057.143967}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794227097.4674437}
+{"method": "GET", "path": "/health", "token": false, "at": 1794227306.0691574}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794227478.8779705}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794227478.975011}
+{"method": "GET", "path": "/", "token": false, "at": 1794227481.2426748}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227481.2455177}
+{"method": "POST", "path": "/echo", "at": 1794227481.384324}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227481.414396}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794227482.6624174}
+{"method": "GET", "path": "/", "token": false, "at": 1794227483.861938}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227483.864617}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794227484.0228631}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794227484.7321713}
+{"method": "GET", "path": "/openapi-auth.json", "token": true, "at": 1794227485.566844}
+{"method": "GET", "path": "/", "token": true, "at": 1794227486.666713}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794227486.669513}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794227488.1442518}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794227488.1497078}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794227488.152434}
+{"method": "GET", "path": "/openapi-auth.json", "token": false, "at": 1794227489.239251}
+{"method": "GET", "path": "/", "token": false, "at": 1794227490.3449693}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227490.3477468}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794227491.8357933}
+{"method": "GET", "path": "/openapi-timeout.json", "token": false, "at": 1794227492.9980032}
+{"method": "GET", "path": "/", "token": false, "at": 1794227494.1457508}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227494.1485584}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794227496.6980045}
+{"method": "GET", "path": "/", "token": false, "at": 1794227497.8516943}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227497.854383}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227498.0489664}
+{"method": "GET", "path": "/items/-75515515582", "token": false, "at": 1794227498.0785956}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227498.0846612}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794227498.0899186}
+{"method": "GET", "path": "/items/429", "token": false, "at": 1794227498.0964994}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794227499.119498}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794227499.156721}
+{"method": "GET", "path": "/", "token": false, "at": 1794227500.2669237}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227500.2696722}
+{"method": "GET", "path": "/", "token": false, "at": 1794227500.275408}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794227500.2781038}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227500.4186633}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794227500.4269059}
+{"method": "GET", "path": "/health", "token": false, "at": 1794227626.8907127}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794243654.510113}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794243655.644778}
+{"method": "GET", "path": "/", "token": false, "at": 1794243656.7216089}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794243656.724052}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794243656.8576078}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794243672.0670145}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794243673.2427394}
+{"method": "GET", "path": "/", "token": false, "at": 1794243674.3732572}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794243674.3759084}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794243674.5144837}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794243789.3729396}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794243802.0472434}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794244419.7922883}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794244420.9282532}
+{"method": "GET", "path": "/", "token": false, "at": 1794244422.0443137}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794244422.0470097}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794244422.1884642}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794244518.3316674}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794244519.4556599}
+{"method": "GET", "path": "/", "token": false, "at": 1794244520.581109}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794244520.583799}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794244520.7309322}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794244643.6339417}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794281306.268028}
+{"method": "GET", "path": "/", "token": false, "at": 1794281314.5733485}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794281314.5759342}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794281314.6610615}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794281314.6958137}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794281314.698678}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794281314.7013073}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794281314.7037868}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794282359.6974106}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794282359.7076395}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794282391.2610273}
+{"method": "GET", "path": "/", "token": false, "at": 1794282393.3904307}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794282393.393035}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794282393.5370402}
+{"method": "GET", "path": "/", "token": false, "at": 1794282396.356595}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794282396.359402}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794282396.5017486}
+{"method": "GET", "path": "/", "token": false, "at": 1794282399.4215832}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794282399.424317}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794282399.5595868}
+{"method": "GET", "path": "/health", "token": false, "at": 1794283339.9001899}
+{"method": "GET", "path": "/", "token": false, "at": 1794283344.8934639}
+{"method": "GET", "path": "/", "token": false, "at": 1794283344.8945522}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283344.8961225}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283344.8973389}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283345.0053864}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283345.0054731}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283345.042631}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283345.0436573}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283345.0457263}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283345.0883167}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283345.0886712}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283345.0916665}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283345.0921311}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283345.0949104}
+{"method": "GET", "path": "/", "token": false, "at": 1794283650.65685}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283650.6598516}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794283650.811649}
+{"method": "GET", "path": "/", "token": false, "at": 1794283740.673111}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283740.6762643}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794283740.8365273}
+{"method": "GET", "path": "/health", "token": false, "at": 1794283741.967299}
+{"method": "GET", "path": "/", "token": false, "at": 1794283744.0069964}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283744.0101137}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794283744.1534107}
+{"method": "GET", "path": "/health", "token": false, "at": 1794283763.1549003}
+{"method": "GET", "path": "/", "token": false, "at": 1794283765.25036}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283765.253212}
+{"method": "GET", "path": "/", "token": false, "at": 1794283765.3075213}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283765.3278453}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283765.3489692}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283765.3877828}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283765.3910203}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283765.3939462}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283765.3968565}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283765.430232}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283765.4691598}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283765.472502}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283765.4756606}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283765.4786005}
+{"method": "GET", "path": "/", "token": false, "at": 1794283891.914288}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283891.9171197}
+{"method": "GET", "path": "/", "token": false, "at": 1794283891.9178638}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283891.9209316}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283892.0164003}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283892.0214987}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283892.1362383}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283892.13682}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283892.1397576}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283892.1403725}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283892.1429968}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283892.1434374}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283892.1457818}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283892.146183}
+{"method": "GET", "path": "/", "token": false, "at": 1794283975.8305616}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283975.8337262}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283975.9272904}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283975.9717011}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283975.974924}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283975.9774568}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283975.9798906}
+{"method": "GET", "path": "/", "token": false, "at": 1794283995.002986}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283995.00588}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283995.112037}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283995.1510046}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283995.1540601}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283995.1569974}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283995.159437}
+{"method": "GET", "path": "/", "token": false, "at": 1794283998.1400971}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794283998.1429324}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283998.2375612}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794283998.2772255}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794283998.2805848}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794283998.2835872}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794283998.2864833}
+{"method": "GET", "path": "/", "token": false, "at": 1794284446.3343294}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794284446.3369892}
+{"method": "GET", "path": "/items/-1.6928673464371729e-164", "token": false, "at": 1794284446.565599}
+{"method": "GET", "path": "/items/LpJ", "token": false, "at": 1794284447.9060097}
+{"method": "GET", "path": "/items/4503599627370495", "token": false, "at": 1794284447.9157703}
+{"method": "GET", "path": "/items/-1440244931829463995383808", "token": false, "at": 1794284447.9231431}
+{"method": "GET", "path": "/items/-1460", "token": false, "at": 1794284447.9297843}
+{"method": "GET", "path": "/items/7148611922", "token": false, "at": 1794284447.9590528}
+{"method": "GET", "path": "/items/215892", "token": false, "at": 1794284447.9660978}
+{"method": "GET", "path": "/items/16125", "token": false, "at": 1794284447.9731245}
+{"method": "GET", "path": "/", "token": false, "at": 1794284470.5862615}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794284470.58911}
+{"method": "GET", "path": "/items/8189065967060", "token": false, "at": 1794284470.7692473}
+{"method": "GET", "path": "/items/219", "token": false, "at": 1794284470.784465}
+{"method": "GET", "path": "/items/null", "token": false, "at": 1794284470.7957883}
+{"method": "GET", "path": "/items/-19522383", "token": false, "at": 1794284470.8032014}
+{"method": "GET", "path": "/items/%C2%B1", "token": false, "at": 1794284472.143236}
+{"method": "GET", "path": "/items/-449415659", "token": false, "at": 1794284472.1598096}
+{"method": "GET", "path": "/items/1951966783109", "token": false, "at": 1794284472.1668494}
+{"method": "GET", "path": "/items/129294", "token": false, "at": 1794284472.1735857}
+{"method": "GET", "path": "/", "token": false, "at": 1794284646.0984466}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794284646.101296}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794284646.198671}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794284646.2858396}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794284646.2890363}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794284646.2922513}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794284646.2951746}
+{"method": "GET", "path": "/", "token": false, "at": 1794284655.9514682}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794284655.954377}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794284656.0578487}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794284656.0980234}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794284656.101504}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794284656.104577}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794284656.107394}
+{"method": "GET", "path": "/", "token": false, "at": 1794284759.5327396}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794284759.535598}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794284759.6305273}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794284759.6678743}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794284759.670988}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794284759.6739407}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794284759.6765606}
+{"method": "GET", "path": "/openapi-auth.json", "token": false, "at": 1794296215.8924289}
+{"method": "GET", "path": "/", "token": true, "at": 1794296503.9379878}
+{"method": "GET", "path": "/", "token": true, "at": 1794296505.9541705}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794296505.95686}
+{"method": "GET", "path": "/", "token": true, "at": 1794296529.2206566}
+{"method": "GET", "path": "/", "token": true, "at": 1794296531.0899603}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794296531.092711}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794296531.2330353}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794296531.2382658}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794296531.24112}
+{"method": "GET", "path": "/", "token": true, "at": 1794298750.7657986}
+{"method": "GET", "path": "/", "token": true, "at": 1794298752.9005642}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794298752.903439}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794298753.0432484}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794298753.048891}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794298753.057034}
+{"method": "GET", "path": "/", "token": true, "at": 1794299078.5129864}
+{"method": "GET", "path": "/", "token": true, "at": 1794299180.3594167}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794299824.6016405}
+{"method": "GET", "path": "/", "token": true, "at": 1794299827.42257}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794299827.4253929}
+{"method": "GET", "path": "/buggy/3", "token": true, "at": 1794299827.5201702}
+{"method": "GET", "path": "/", "token": true, "at": 1794299911.1257832}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794299911.1287441}
+{"method": "GET", "path": "/buggy/3", "token": true, "at": 1794299911.2372885}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794300698.8951795}
+{"method": "GET", "path": "/", "token": true, "at": 1794300701.6640663}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794300701.6668842}
+{"method": "GET", "path": "/buggy/3", "token": true, "at": 1794300701.7622018}
+{"method": "GET", "path": "/", "token": true, "at": 1794300723.586552}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794300723.5890727}
+{"method": "GET", "path": "/buggy/3", "token": true, "at": 1794300723.6848216}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794300759.2237124}
+{"method": "GET", "path": "/", "token": true, "at": 1794300762.056182}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794300762.0591073}
+{"method": "GET", "path": "/buggy/3", "token": true, "at": 1794300762.1570125}
+{"method": "GET", "path": "/", "token": true, "at": 1794300795.9562151}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794300795.958773}
+{"method": "GET", "path": "/buggy/3", "token": true, "at": 1794300796.0473542}
+{"method": "GET", "path": "/", "token": true, "at": 1794301437.92907}
+{"method": "GET", "path": "/", "token": true, "at": 1794301439.9533954}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794301439.9562767}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301440.098528}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794301440.1042173}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301440.1120152}
+{"method": "GET", "path": "/", "token": true, "at": 1794301441.4236495}
+{"method": "GET", "path": "/", "token": true, "at": 1794301443.3569286}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794301443.359856}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301443.516238}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794301443.521936}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301443.5251372}
+{"method": "GET", "path": "/", "token": false, "at": 1794301447.0675888}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301447.0706441}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301447.1665046}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794301447.280603}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794301447.2838044}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794301447.286874}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301447.2898247}
+{"method": "GET", "path": "/", "token": false, "at": 1794301450.2079356}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301450.2109673}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301450.3106186}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794301450.348759}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794301450.3522089}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794301450.3554466}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301450.3584769}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794301482.682822}
+{"method": "GET", "path": "/missing.json", "token": false, "at": 1794301482.7462053}
+{"method": "GET", "path": "/", "token": false, "at": 1794301484.8454874}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301484.848653}
+{"method": "POST", "path": "/echo", "at": 1794301484.9846003}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301485.0134518}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "at": 1794301486.2404945}
+{"method": "GET", "path": "/", "token": false, "at": 1794301487.3905108}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301487.3930016}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794301487.546394}
+{"method": "GET", "path": "/buggy/3", "token": false, "at": 1794301487.9156377}
+{"method": "GET", "path": "/openapi-auth.json", "token": true, "at": 1794301488.7165122}
+{"method": "GET", "path": "/", "token": true, "at": 1794301489.816446}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794301489.8191068}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301491.298948}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794301491.3043356}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301491.3071296}
+{"method": "GET", "path": "/openapi-auth.json", "token": false, "at": 1794301492.495429}
+{"method": "GET", "path": "/", "token": false, "at": 1794301493.6108165}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301493.6132376}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794301495.1120498}
+{"method": "GET", "path": "/openapi-timeout.json", "token": false, "at": 1794301496.1484437}
+{"method": "GET", "path": "/", "token": false, "at": 1794301497.2969632}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301497.299675}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794301500.3455977}
+{"method": "GET", "path": "/", "token": false, "at": 1794301501.5073564}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301501.5098612}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301501.7070084}
+{"method": "GET", "path": "/items/-75515515582", "token": false, "at": 1794301501.7405329}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301501.8250723}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794301501.8308933}
+{"method": "GET", "path": "/items/429", "token": false, "at": 1794301501.8380232}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794301503.178226}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "at": 1794301503.1793106}
+{"method": "GET", "path": "/", "token": false, "at": 1794301504.2743673}
+{"method": "GET", "path": "/", "token": false, "at": 1794301504.2750125}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301504.276949}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301504.277693}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301504.4131207}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301504.413218}
+{"method": "GET", "path": "/", "token": false, "at": 1794301616.0405056}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301616.0433884}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301616.1345015}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794301616.1707819}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794301616.1737561}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794301616.1764882}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301616.1792758}
+{"method": "GET", "path": "/", "token": true, "at": 1794301848.7484534}
+{"method": "GET", "path": "/", "token": true, "at": 1794301850.8502293}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794301850.8531342}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301851.001233}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794301851.0064993}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301851.0150754}
+{"method": "GET", "path": "/", "token": true, "at": 1794301852.2535577}
+{"method": "GET", "path": "/", "token": true, "at": 1794301854.2227428}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794301854.225797}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301854.3844936}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794301854.3903236}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794301854.3938234}
+{"method": "GET", "path": "/", "token": false, "at": 1794301909.6987946}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794301909.7015688}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301909.7937737}
+{"method": "GET", "path": "/items/4", "token": false, "at": 1794301909.8300304}
+{"method": "GET", "path": "/items/5", "token": false, "at": 1794301909.833274}
+{"method": "GET", "path": "/items/2", "token": false, "at": 1794301909.836132}
+{"method": "GET", "path": "/items/1", "token": false, "at": 1794301909.838719}
+{"method": "GET", "path": "/health", "token": false, "at": 1794302114.9397266}
+{"method": "GET", "path": "/openapi-bearer.json", "token": false, "at": 1794302168.8299181}
+{"method": "GET", "path": "/", "token": false, "at": 1794302170.7660496}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794302170.769071}
+{"method": "GET", "path": "/bearer", "token": false, "at": 1794302170.9129887}
+{"method": "GET", "path": "/bearer", "token": false, "at": 1794302170.9183154}
+{"method": "GET", "path": "/bearer", "token": false, "at": 1794302170.921254}
+{"method": "GET", "path": "/openapi-basic.json", "token": false, "at": 1794302171.931425}
+{"method": "GET", "path": "/", "token": false, "at": 1794302173.8289208}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794302173.831725}
+{"method": "GET", "path": "/basic", "token": false, "at": 1794302174.126633}
+{"method": "GET", "path": "/basic", "token": false, "at": 1794302174.1327229}
+{"method": "GET", "path": "/basic", "token": false, "at": 1794302174.135385}
+{"method": "GET", "path": "/openapi-bearer.json", "token": false, "at": 1794302200.8618746}
+{"method": "GET", "path": "/", "token": false, "at": 1794302202.7911859}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794302202.7939928}
+{"method": "GET", "path": "/bearer", "token": false, "at": 1794302202.936878}
+{"method": "GET", "path": "/bearer", "token": false, "at": 1794302202.942343}
+{"method": "GET", "path": "/bearer", "token": false, "at": 1794302202.9453378}
+{"method": "GET", "path": "/openapi-basic.json", "token": false, "at": 1794302203.940721}
+{"method": "GET", "path": "/", "token": false, "at": 1794302205.8743634}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "at": 1794302205.8769906}
+{"method": "GET", "path": "/basic", "token": false, "at": 1794302206.1791568}
+{"method": "GET", "path": "/basic", "token": false, "at": 1794302206.185521}
+{"method": "GET", "path": "/basic", "token": false, "at": 1794302206.1884916}
+{"method": "GET", "path": "/openapi-auth.json", "token": false, "at": 1794302207.029713}
+{"method": "GET", "path": "/", "token": true, "at": 1794302209.0118284}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "at": 1794302209.0143125}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794302209.1589506}
+{"method": "GET", "path": "/secure", "token": false, "at": 1794302209.164027}
+{"method": "GET", "path": "/secure", "token": true, "at": 1794302209.166737}
+{"method": "GET", "path": "/health", "token": false, "accept": "*/*", "at": 1794302230.4391897}
+{"method": "GET", "path": "/", "token": true, "accept": "application/vnd.override+json", "at": 1794302262.5500169}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "accept": "application/vnd.override+json", "at": 1794302262.5531678}
+{"method": "GET", "path": "/secure", "token": true, "accept": "application/vnd.override+json", "at": 1794302262.6940873}
+{"method": "GET", "path": "/secure", "token": false, "accept": "application/vnd.override+json", "at": 1794302262.699373}
+{"method": "GET", "path": "/secure", "token": true, "accept": "application/vnd.override+json", "at": 1794302262.702507}
+{"method": "GET", "path": "/", "token": true, "accept": "application/vnd.override+json", "at": 1794302279.5205696}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "accept": "application/vnd.override+json", "at": 1794302279.5235815}
+{"method": "GET", "path": "/secure", "token": true, "accept": "application/vnd.override+json", "at": 1794302279.671322}
+{"method": "GET", "path": "/secure", "token": false, "accept": "application/vnd.override+json", "at": 1794302279.6767375}
+{"method": "GET", "path": "/secure", "token": true, "accept": "application/vnd.override+json", "at": 1794302279.6800675}
+{"method": "GET", "path": "/", "token": true, "accept": "application/json", "at": 1794302911.793105}
+{"method": "GET", "path": "/", "token": true, "accept": "application/json", "at": 1794302913.9344695}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "accept": "application/json", "at": 1794302913.9373646}
+{"method": "GET", "path": "/secure", "token": true, "accept": "application/json", "at": 1794302914.08201}
+{"method": "GET", "path": "/secure", "token": false, "accept": "application/json", "at": 1794302914.0873988}
+{"method": "GET", "path": "/secure", "token": true, "accept": "application/json", "at": 1794302914.090671}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "accept": null, "at": 1794309682.8254654}
+{"method": "GET", "path": "/", "token": true, "accept": "*/*", "at": 1794309685.807987}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "accept": "*/*", "at": 1794309685.8108017}
+{"method": "GET", "path": "/buggy/3", "token": true, "accept": "*/*", "at": 1794309685.902707}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "accept": null, "at": 1794309707.1365125}
+{"method": "GET", "path": "/", "token": true, "accept": "*/*", "at": 1794309709.9715962}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "accept": "*/*", "at": 1794309709.974254}
+{"method": "GET", "path": "/buggy/3", "token": true, "accept": "*/*", "at": 1794309710.0685477}
+{"method": "GET", "path": "/", "token": true, "accept": "*/*", "at": 1794309730.3810256}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "accept": "*/*", "at": 1794309730.3840456}
+{"method": "GET", "path": "/buggy/3", "token": true, "accept": "*/*", "at": 1794309730.4878867}
+{"method": "GET", "path": "/", "token": true, "accept": "*/*", "at": 1794309953.7011726}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": true, "accept": "*/*", "at": 1794309953.7040508}
+{"method": "GET", "path": "/buggy/3", "token": true, "accept": "*/*", "at": 1794309953.7955253}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1794310127.4236858}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1794310127.4264295}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794310127.5162282}
+{"method": "GET", "path": "/items/4", "token": false, "accept": "*/*", "at": 1794310127.5526443}
+{"method": "GET", "path": "/items/5", "token": false, "accept": "*/*", "at": 1794310127.5558448}
+{"method": "GET", "path": "/items/2", "token": false, "accept": "*/*", "at": 1794310127.5585136}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794310127.560885}
+{"method": "GET", "path": "/openapi-pass.json", "token": false, "accept": "*/*", "at": 1794316303.7159424}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1794316304.1246383}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1794316304.127129}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1794316823.0156584}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1794316823.0184155}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794316823.0712006}
+{"method": "GET", "path": "/items/4", "token": false, "accept": "*/*", "at": 1794316823.1022308}
+{"method": "GET", "path": "/items/5", "token": false, "accept": "*/*", "at": 1794316823.1052303}
+{"method": "GET", "path": "/items/2", "token": false, "accept": "*/*", "at": 1794316823.1078992}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794316823.1105459}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1794316845.8452375}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1794316845.8477852}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794316845.8986366}
+{"method": "GET", "path": "/items/4", "token": false, "accept": "*/*", "at": 1794316845.9309475}
+{"method": "GET", "path": "/items/5", "token": false, "accept": "*/*", "at": 1794316845.9341779}
+{"method": "GET", "path": "/items/2", "token": false, "accept": "*/*", "at": 1794316845.936891}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794316845.9396255}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1794317270.402156}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1794317270.4051473}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794317270.466637}
+{"method": "GET", "path": "/items/4", "token": false, "accept": "*/*", "at": 1794317270.5002844}
+{"method": "GET", "path": "/items/5", "token": false, "accept": "*/*", "at": 1794317270.7924936}
+{"method": "GET", "path": "/items/2", "token": false, "accept": "*/*", "at": 1794317270.7954528}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794317270.798287}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1794317321.5568926}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1794317321.5596979}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794317321.6165934}
+{"method": "GET", "path": "/items/4", "token": false, "accept": "*/*", "at": 1794317321.6497068}
+{"method": "GET", "path": "/items/5", "token": false, "accept": "*/*", "at": 1794317321.6527834}
+{"method": "GET", "path": "/items/2", "token": false, "accept": "*/*", "at": 1794317321.65569}
+{"method": "GET", "path": "/items/1", "token": false, "accept": "*/*", "at": 1794317321.657963}
+{"method": "GET", "path": "/", "token": false, "accept": null, "at": 1794455233.669326}
+{"method": "GET", "path": "/", "token": false, "accept": null, "at": 1794899615.8076396}
+{"method": "GET", "path": "/health", "token": false, "accept": "*/*", "at": 1795077855.1475046}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "accept": "*/*", "at": 1795077855.1574717}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "accept": null, "at": 1795078051.3036237}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "accept": null, "at": 1795078372.4194145}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1795078462.7789435}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1795078462.781653}
+{"method": "GET", "path": "/buggy/3", "token": false, "accept": "*/*", "at": 1795078462.854459}
+{"method": "GET", "path": "/openapi-fail.json", "token": false, "accept": null, "at": 1795078545.026914}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1795078548.2082078}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1795078548.2109377}
+{"method": "GET", "path": "/buggy/3", "token": false, "accept": "*/*", "at": 1795078548.2632415}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1795078696.0901942}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1795078696.0930939}
+{"method": "GET", "path": "/buggy/3", "token": false, "accept": "*/*", "at": 1795078696.1426773}
+{"method": "GET", "path": "/buggy/3", "token": false, "accept": null, "at": 1795084054.5473306}
+{"method": "GET", "path": "/", "token": false, "accept": "*/*", "at": 1796032554.8450787}
+{"method": "GET", "path": "/schemathesis-probe%5C%1B%01", "token": false, "accept": "*/*", "at": 1796032554.8493698}
+{"method": "GET", "path": "/buggy/3", "token": false, "accept": "*/*", "at": 1796032554.9010983}
+{"method": "GET", "path": "/buggy/1", "token": false, "accept": "*/*", "at": 1796032554.9623168}
+{"method": "GET", "path": "/buggy/4", "token": false, "accept": "*/*", "at": 1796032554.9769003}
+{"method": "GET", "path": "/buggy/3", "token": false, "accept": "*/*", "at": 1796032554.9818919}

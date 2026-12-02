@@ -1,0 +1,55 @@
+{
+  "verifiedAt": "2026-11-10T01:17:55+08:00",
+  "planId": "201b4add-adca-44e7-9ffb-f450196a9c97",
+  "runId": "06efc56d-0296-4c02-a3ac-b54282d56050",
+  "swaggerOperations": 49,
+  "selectedReadOnlyOperations": [
+    "homeUsingGET",
+    "queryAllUsingGET",
+    "retrieveUsingGET",
+    "getRouteByTripIdUsingGET",
+    "getTrainTypeByTripIdUsingGET"
+  ],
+  "generatedHttpCases": 59,
+  "passedHttpCases": 59,
+  "runStatus": "passed",
+  "junitOperationStats": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "caseResults": [
+    {
+      "method": "GET",
+      "path": "/api/v1/travelservice/routes/{tripId}",
+      "status": "passed"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/travelservice/train_types/{tripId}",
+      "status": "passed"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/travelservice/trips",
+      "status": "passed"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/travelservice/trips/{tripId}",
+      "status": "passed"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/travelservice/welcome",
+      "status": "passed"
+    }
+  ],
+  "junitDownloadHttp": 200,
+  "junitBytes": 662,
+  "bearerConfiguredDuringRun": true,
+  "bearerRemovedFromPlanAfterRun": true,
+  "temporaryBearerFileRemoved": true
+}

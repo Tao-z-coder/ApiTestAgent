@@ -1,0 +1,31 @@
+async (page) => {
+  const planName = `UI 重构回归 ${Date.now()}`;
+  await page.setViewportSize({ width: 1024, height: 812 });
+  await page.goto('http://127.0.0.1:30012/plans/new', { waitUntil: 'networkidle' });
+  await page.getByPlaceholder('例如：用户 API 模糊测试').fill(planName);
+  await page.getByPlaceholder('https://api.example.com/openapi.json').fill('http://127.0.0.1:19090/openapi-pass.json');
+  await page.getByText('尚未选择接口 · 共 2 个').waitFor();
+  await page.getByRole('checkbox', { name: /GET.*\/items\/\{id\}/ }).check();
+  await page.getByRole('button', { name: /执行策略/ }).click();
+  await page.getByRole('checkbox', { name: 'fuzzing' }).uncheck();
+  await page.getByRole('spinbutton').nth(2).fill('2');
+  await page.getByRole('button', { name: '创建计划' }).click();
+  await page.waitForURL('http://127.0.0.1:30012/');
+  await page.getByRole('textbox', { name: '搜索计划' }).fill(planName);
+  await page.getByRole('button', { name: '搜索' }).click();
+  const row = page.locator('section[aria-labelledby="plans-heading"] .plan-row').filter({ hasText: planName });
+  await row.waitFor();
+  const editPath = await row.getByRole('link', { name: planName }).getAttribute('href');
+  const planId = editPath?.split('/')[2];
+  await row.getByRole('button', { name: '执行' }).click();
+  await page.waitForURL(/\/runs\/[0-9a-f-]{36}$/);
+  const runId = page.url().split('/').pop();
+  await page.getByText('全部通过', { exact: true }).waitFor({ timeout: 45000 });
+  await page.getByRole('link', { name: '查看报告' }).click();
+  await page.waitForURL(/\/report\/[0-9a-f-]{36}$/);
+  await page.getByRole('heading', { name: '测试报告' }).waitFor();
+  const artifact = await page.request.get(`http://127.0.0.1:30012/api/runs/${runId}/artifacts/junit`);
+  const xml = await artifact.text();
+  if (artifact.status() !== 200 || !xml.includes('<testsuites')) throw new Error('JUnit report download failed');
+  return { planName, planId, runId, reportHttp: artifact.status(), junitBytes: xml.length, finalRoute: new URL(page.url()).pathname };
+}

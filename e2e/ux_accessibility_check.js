@@ -1,0 +1,30 @@
+async (page) => {
+  const base = 'http://127.0.0.1:30012';
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/projects/1e15c156-8cba-4a6d-ba4e-753481061fa1?view=environment`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /受控测试环境/ }).click();
+  await page.getByRole('button', { name: '编辑配置' }).click();
+  const dialog = page.getByRole('dialog', { name: /编辑环境/ });
+  const basic = dialog.getByRole('tab', { name: '基础' });
+  await basic.focus();
+  await basic.press('ArrowRight');
+  if (await dialog.getByRole('tab', { name: '请求' }).getAttribute('aria-selected') !== 'true') throw new Error('tab arrow key failed');
+  await dialog.getByRole('tab', { name: '请求' }).press('End');
+  if (await dialog.getByRole('tab', { name: '高级' }).getAttribute('aria-selected') !== 'true') throw new Error('tab End key failed');
+  await dialog.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  const focusReturned = await page.evaluate(() => document.activeElement?.textContent?.includes('编辑配置'));
+  if (!focusReturned) throw new Error('dialog focus was not restored');
+  await page.goto(`${base}/tasks/3a36900b-1d05-44cd-aae6-1429a1314012?view=diagnosis&case=d02286e3-70ac-322f-87a4-bd4403938a20`, { waitUntil: 'networkidle' });
+  await page.locator('.diagnosis-json [data-error="true"]').first().waitFor();
+  const errorField = await page.locator('.diagnosis-json [data-error="true"] code').first().innerText();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const duration = await page.locator('.task-stage').first().evaluate((node) => getComputedStyle(node).transitionDuration);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`${base}/projects/1e15c156-8cba-4a6d-ba4e-753481061fa1?view=environment`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: '打开导航菜单' }).click();
+  await page.getByRole('complementary', { name: '主导航' }).getByRole('button', { name: '关闭导航菜单' }).waitFor();
+  await page.keyboard.press('Escape');
+  if (await page.locator('.app-sidebar.is-open').count()) throw new Error('mobile navigation did not close on Escape');
+  return { tabArrowKeys: true, focusReturned, jsonErrorField: errorField, reducedMotionDuration: duration, mobileEscape: true };
+}

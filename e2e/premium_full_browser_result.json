@@ -1,0 +1,21 @@
+{
+  "projectId": "a8638493-5df7-41eb-ab7d-8cea7128cdc2",
+  "documentCount": 1,
+  "operationCount": 1,
+  "environmentCount": 1,
+  "defaultEnvironmentId": "43e79d1f-48b5-439b-875c-3636557be468",
+  "runId": "46f86e02-4872-47fa-b6c8-a2a8ace28131",
+  "runStatus": "failed",
+  "generatedCases": 1,
+  "runCount": 2,
+  "aiJobs": [
+    {
+      "status": "completed",
+      "model": "deepseek-flash",
+      "caseId": "d3656071-7ecb-37ff-9700-d462a04ea222"
+    }
+  ],
+  "defectId": "c47603ac-a67e-4ba4-aae5-aa8fcf2e7a3d",
+  "defectStatus": "reopened",
+  "defectOccurrences": 2
+}

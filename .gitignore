@@ -1,0 +1,17 @@
+*.[mM][dD]
+node_modules/
+target/
+dist/
+dist-integrated/
+.runtime/
+.hypothesis/
+.schemathesis/
+.playwright-cli/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+*.bundle
+.env
+.env.*
+schemathesis-reports/
+output/playwright/

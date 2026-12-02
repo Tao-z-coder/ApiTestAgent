@@ -1,0 +1,18 @@
+{
+  "case": "use-after-delete",
+  "exitCode": 1,
+  "created": 72,
+  "linkedGet": 91,
+  "linkedDelete": 86,
+  "getAfterDelete": 57,
+  "statusCodes": [
+    "ST301"
+  ],
+  "missingLinks": false,
+  "reportFiles": [
+    "cli-output.txt",
+    "junit-20261110T210721Z.xml",
+    "ndjson-20261110T210721Z.ndjson",
+    "requests.json"
+  ]
+}
