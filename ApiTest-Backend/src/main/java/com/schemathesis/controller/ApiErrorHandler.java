@@ -16,6 +16,8 @@ public class ApiErrorHandler {
             message.startsWith("Schema ") || message.startsWith("Invalid schema") ||
             message.startsWith("Invalid OpenAPI") || message.startsWith("OpenAPI") ||
             message.startsWith("Only .json"));
+
+            
         return ResponseEntity.badRequest().body(Map.of("error",
             knownSchemaError ? message.substring(0, Math.min(message.length(), 200)) : "Invalid request data"));
     }
